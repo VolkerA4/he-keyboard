@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 1:1 drill template for the Part A rig - Gateron LP Magnetic Jade (KS-33C).
+     Print at 100% / "actual size", then check the 50 mm scale bar with calipers.
+     Dimensions from Gateron spec SPEC-KS-33C-003 rev 2 (pages 4 and 7).
+     Top view: you are looking down at the side the switches sit on. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="120mm" height="72mm" viewBox="0 0 120 72"
+     font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <g id="sw">
+      <!-- housing base, 14.00 sq (also the plate cutout) -->
+      <rect x="-7" y="-7" width="14" height="14" fill="none" stroke="#888" stroke-width="0.15" stroke-dasharray="0.8 0.5"/>
+      <!-- centre lines -->
+      <line x1="-8" y1="0" x2="8" y2="0" stroke="#bbb" stroke-width="0.08"/>
+      <line x1="0" y1="-8" x2="0" y2="8" stroke="#bbb" stroke-width="0.08"/>
+      <!-- 2x locating pegs, drill 1.7 -->
+      <circle cx="-5.075" cy="0" r="0.85" fill="none" stroke="#000" stroke-width="0.12"/>
+      <circle cx="5.075" cy="0" r="0.85" fill="none" stroke="#000" stroke-width="0.12"/>
+      <circle cx="-5.075" cy="0" r="0.12" fill="#000"/>
+      <circle cx="5.075" cy="0" r="0.12" fill="#000"/>
+      <!-- centre boss hole, drill 5.2 -->
+      <circle cx="0" cy="0" r="2.6" fill="none" stroke="#000" stroke-width="0.12"/>
+      <circle cx="0" cy="0" r="0.12" fill="#000"/>
+      <!-- Hall sensor zone on the UNDERSIDE; far edge 4.30 from centre -->
+      <rect x="-1.45" y="2.3" width="2.9" height="2.0" fill="#d33" fill-opacity="0.18" stroke="#d33" stroke-width="0.12"/>
+      <!-- pilot drill 0.8 at sensor centre, to transfer the position to the underside -->
+      <circle cx="0" cy="3.3" r="0.4" fill="none" stroke="#d33" stroke-width="0.1"/>
+      <circle cx="0" cy="3.3" r="0.1" fill="#d33"/>
+      <!-- north = LED-window side -->
+      <text x="0" y="-7.6" font-size="1.6" text-anchor="middle" fill="#555">N</text>
+    </g>
+  </defs>
+
+  <text x="4" y="6" font-size="3" font-weight="bold">Part A jig - Gateron LP Magnetic Jade (KS-33C)</text>
+  <text x="4" y="10" font-size="1.9" fill="#444">Top view. Print at 100% and check the scale bar. Drill: pegs 1.7 mm, centre 5.2 mm, red pilot 0.8 mm (sensor centre).</text>
+
+  <use href="#sw" xlink:href="#sw" transform="translate(42 34)"/>
+  <use href="#sw" xlink:href="#sw" transform="translate(60 34)"/>
+  <use href="#sw" xlink:href="#sw" transform="translate(79.05 34)"/>
+
+  <g font-size="2" text-anchor="middle">
+    <text x="42" y="46">W</text>
+    <text x="60" y="46" font-weight="bold">DUT</text>
+    <text x="79.05" y="46">E</text>
+  </g>
+
+  <!-- pitch dimensions -->
+  <g stroke="#06c" stroke-width="0.12" fill="#06c" font-size="1.7" text-anchor="middle">
+    <line x1="42" y1="49" x2="60" y2="49"/>
+    <line x1="42" y1="47.8" x2="42" y2="50.2"/>
+    <line x1="60" y1="47.8" x2="60" y2="50.2"/>
+    <text x="51" y="51.8" stroke="none">18.00 pitch</text>
+    <line x1="60" y1="49" x2="79.05" y2="49"/>
+    <line x1="79.05" y1="47.8" x2="79.05" y2="50.2"/>
+    <text x="69.5" y="51.8" stroke="none">19.05 pitch</text>
+  </g>
+
+  <!-- key dims for the centre switch -->
+  <g font-size="1.5" fill="#444">
+    <text x="90" y="28">pegs 10.15 apart (≈ 4 perfboard holes)</text>
+    <text x="90" y="30.5">sensor centre 3.3 S of switch centre</text>
+    <text x="90" y="33">sensor far edge 4.30 from centre</text>
+    <text x="90" y="35.5">housing base / plate cutout 14.00 sq</text>
+  </g>
+
+  <!-- 50 mm scale bar -->
+  <g stroke="#000" stroke-width="0.15" font-size="1.6" text-anchor="middle">
+    <line x1="10" y1="62" x2="60" y2="62"/>
+    <line x1="10" y1="60.5" x2="10" y2="63.5"/>
+    <line x1="20" y1="61.2" x2="20" y2="62.8"/>
+    <line x1="30" y1="61.2" x2="30" y2="62.8"/>
+    <line x1="40" y1="61.2" x2="40" y2="62.8"/>
+    <line x1="50" y1="61.2" x2="50" y2="62.8"/>
+    <line x1="60" y1="60.5" x2="60" y2="63.5"/>
+    <text x="35" y="66" stroke="none">50 mm - measure this before drilling</text>
+  </g>
+  <text x="4" y="70.5" font-size="1.5" fill="#888">Sensor position read off the spec drawing (approx.) - confirm against a real switch's magnet window before gluing sensors.</text>
+</svg>
