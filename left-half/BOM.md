@@ -50,7 +50,8 @@ its switches can start Part A right away and its keycaps are known to fit.
 - **PCB and 1.2 mm plate (JLCPCB):** after the Part A results. JLC can also assemble the SMD
   parts; check their catalogue first, since that may replace the sensors, muxes and caps above.
 - **Sensor-offset test strips:** add to the same JLC order. Footprints with the sensor at
-  2.8, 3.3 and 3.8 mm from centre, so a wrong offset doesn't cost a full respin.
+  4.1, 4.3 and 4.8 mm from centre, so a wrong offset doesn't cost a full respin. (4.1 is the
+  nearest the sensor pads can get to the 5.2 mm centre hole.)
 - **Case:** after the PCB, likely 3D-printed.
 
 ## Rough total

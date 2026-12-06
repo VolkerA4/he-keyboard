@@ -4,7 +4,7 @@ Goal: measure real sensor output vs. travel for the Gateron LP Magnetic Jade (KS
 before designing any PCB. Answers four questions:
 
 1. **Which DRV5055 variant?** A3 (15 mV/mT) vs A2 (30 mV/mT): which gives the most counts without clipping.
-2. **Is the sensor position right?** ~3.3 mm south of switch centre, on the PCB underside.
+2. **Is the sensor position right?** 4.30 mm south of switch centre (spec drawing, page 4), on the PCB underside.
 3. **How noisy is it?** Sets how fine your actuation-point steps can be.
 4. **Crosstalk:** does pressing a neighbour move this key's reading at 18.00 vs 19.05 mm pitch?
 

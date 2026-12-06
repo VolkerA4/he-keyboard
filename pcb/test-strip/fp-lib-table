@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "he-keyboard")(type "KiCad")(uri "${KIPRJMOD}/../lib/he-keyboard.pretty")(options "")(descr "Gateron LP HE key footprints"))
+)
