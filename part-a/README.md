@@ -19,8 +19,11 @@ before designing any PCB. Answers four questions:
 
 ## Parts
 
-- Raspberry Pi Pico (plain, non-W, so the low-noise SMPS trick works)
-- DRV5055**A3**QDBZR ×5 and DRV5055**A2**QDBZR ×3 (SOT-23)
+Ordering for the whole left half is in [`../left-half/BOM.md`](../left-half/BOM.md); this
+is just what the rig uses.
+
+- Raspberry Pi Pico H (plain, non-W, so the low-noise SMPS trick works) and a micro-USB data cable
+- DRV5055**A3**QDBZR ×5, plus DRV5055**A2**QDBZR ×3 and DRV5055**A4**QDBZR ×2 for comparison (SOT-23)
 - SOT-23 breakout boards, or solder fine wires straight to the parts
 - 0.1 µF ceramic caps, one per sensor, right at the sensor between VCC and GND
 - 3× Gateron LP Magnetic Jade

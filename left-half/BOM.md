@@ -1,0 +1,59 @@
+# Left half: bill of materials
+
+Wired split, Voyager-style layout, 26 keys per half, Gateron LP Magnetic Jade (KS-33C).
+Strategy: order the long-lead parts now, run the Part A sensor tests while they ship,
+and order the PCB only after those tests confirm the footprint.
+
+Prices are rough single-quantity estimates. Check them, and check stock, when ordering.
+
+## Long lead (order now)
+
+| Item | Qty | Notes | ~Cost |
+|---|---|---|---|
+| Gateron LP Magnetic Jade, 70-pack | 1 | Covers both halves (52) plus spares | $56 |
+| Low-profile MX-stem keycaps, 1u | ~30, or a full set | Must fit a 14.6 mm housing at your key pitch. Confirm the Voyager layout is all 1u (if so, no stabilizers). | $30–80 |
+
+Before ordering: check whether the NuPhy Air60 HE uses this same switch. If it does,
+its switches can start Part A right away and its keycaps are known to fit.
+
+## Fast (DigiKey / Mouser)
+
+| Item | Qty | Notes | ~Cost |
+|---|---|---|---|
+| DRV5055A3QDBZR | 35 | 26 + spares. Main pick: ±85 mT covers the switch's ~68 mT | $35 |
+| DRV5055A2QDBZR | 5 | Comparison only | $5 |
+| DRV5055A4QDBZR | 5 | Comparison only (fallback if A3 clips) | $5 |
+| RP2040-Zero (Waveshare) | 2 | One per half. The module avoids designing USB, crystal and flash circuitry | $10 |
+| CD74HC4067 (SSOP-24) | 3 | 2 cover 26 sensors, plus 1 spare | $4 |
+| 0.1 µF ceramic caps, 0603/0805 | 50 | Sensor and mux decoupling | $3 |
+| TRRS jack PJ-320A | 2 | Inter-half link; put the footprint on the left PCB now | $2 |
+| TRRS cable | 1 | Never plug or unplug it with USB connected | $5 |
+| USB-C cable to PC | 1 | Probably already owned | — |
+
+-Q1 (automotive) DRV5055 variants also work if the plain parts are out of stock.
+
+## Part A test kit (skip what the NuPhy covers)
+
+| Item | Qty | Notes |
+|---|---|---|
+| Raspberry Pi Pico H (non-W) | 1 | Pre-soldered headers. The low-noise setting needs a non-W |
+| Micro-USB data cable | 1 | The Pico uses micro-USB, not USB-C |
+| SOT-23 to DIP adapters | ~10 | Or solder fine wire straight to the parts |
+| Perfboard or 1.6 mm FR4 blank, ~70 × 40 mm | 1 | 1.6 mm thick, to match the real PCB |
+| Drill bits: 0.8, 1.7, 5.2 mm | 1 each | 13/64″ (5.16 mm) is fine for 5.2 mm |
+| Digital calipers | 1 | For stem height and checking the gauges |
+| Hot glue / CA glue, Kapton tape, 28–30 AWG wire | — | |
+| CD74HC4067 breakout (optional) | 1 | For the mux-settling test only |
+
+## Order later (fast turnaround)
+
+- **PCB and 1.2 mm plate (JLCPCB):** after the Part A results. JLC can also assemble the SMD
+  parts; check their catalogue first, since that may replace the sensors, muxes and caps above.
+- **Sensor-offset test strips:** add to the same JLC order. Footprints with the sensor at
+  2.8, 3.3 and 3.8 mm from centre, so a wrong offset doesn't cost a full respin.
+- **Case:** after the PCB, likely 3D-printed.
+
+## Rough total
+
+Long-lead + fast parts: about $160–210 for the left half (most of it switches and keycaps,
+which also cover the right half). The PCB, plate and case come out of the remaining budget.
