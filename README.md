@@ -10,12 +10,12 @@ TrueStrike42 QMK fork.
 
 | Top (switch side) | Bottom (sensors, muxes) |
 |---|---|
-| ![Left-half PCB, top](docs/images/left-half-top.png) | ![Left-half PCB, bottom](docs/images/left-half-bottom.png) |
 | ![Left-half PCB, top, with ground pour](docs/images/left-half-top-pour.png) | ![Left-half PCB, bottom, with ground pour](docs/images/left-half-bottom-pour.png) |
+| ![Left-half PCB, top](docs/images/left-half-top.png) | ![Left-half PCB, bottom](docs/images/left-half-bottom.png) |
 
 Copper layers in KiCad's colours: red is the top layer (F.Cu), blue the bottom (B.Cu). The
-bottom views are mirrored, as seen from below. The first row hides the ground pours so the
-traces show; the second shows the board as it will be made, with GND poured on both layers. The right half will be a mirrored copy and isn't laid out yet.
+bottom views are mirrored, as seen from below. The first row shows the board as it will be
+made, with GND poured on both layers; the second hides the pours so the traces show. The right half will be a mirrored copy and isn't laid out yet.
 
 ## Status
 
