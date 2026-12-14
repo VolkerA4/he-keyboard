@@ -164,7 +164,7 @@ Known gaps in the draft:
 | 2 | Firmware running on the test strip | Port the Boardloaf-HE / TrueStrike42 QMK fork to a 4 × 7 mux config on a Pico with one 74HC4051 on a breadboard. Proves the pin map before the PCB exists |
 | 3 | Keycaps in hand, plus a 1:1 paper print of the layout | ~~Keycaps clear each other~~ Done: NuPhy caps are 18.3 mm, leaving at least 0.75 mm between any two caps (thumb K25 to K24: 1.21 mm; K25 to K26: 2.25 mm). Still to do: the stagger and thumb positions feel right under your hand, using `docs/print/layout-1to1.pdf` (`pcb/tools/print_layout.py`) |
 | 4 | ~~RP2040-Zero GP29 confirmed~~ Done: GP29 is on an edge pin | Final mux count: 4 × 74HC4051 |
-| 5 | Parts at LCSC | JLC assembly of DRV5055A3 and 74HC4051 (TSSOP-16 or SOIC-16) |
+| 5 | ~~Parts at LCSC~~ Done (2026-12-14) | DRV5055A3QDBZR C266128 (Extended, 127 in stock: recheck before ordering), 74HC4051PW,118 C5645 (Extended), 100 nF 0805 C49678 (Basic). See `left-half/BOM.md` |
 
 ## Licences (if selling later)
 

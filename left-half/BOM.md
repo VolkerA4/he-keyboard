@@ -1,61 +1,87 @@
 # Left half: bill of materials
 
 Wired split, Voyager-style layout, 26 keys per half, Gateron LP Magnetic Jade (KS-33C).
-Strategy: order the long-lead parts now, run the Part A sensor tests while they ship,
-and order the PCB only after those tests confirm the footprint.
 
-Prices are rough single-quantity estimates. Check them, and check stock, when ordering.
+Plan:
+- **Switches and keycaps** come out of the NuPhy Air60 HE.
+- **JLCPCB fits the bottom-side SMD parts:** sensors, muxes and their capacitors.
+- **You hand-solder the top side:** module, link socket, fuse and a few 0805s.
+- **PCB order:** only after the test strip results (gates in `pcb/PLAN-left-half.md`).
 
-## Long lead (order now)
+Prices are rough estimates; check them, and stock, when ordering. LCSC stock was checked on
+2026-12-14.
 
-| Item | Qty | Notes | ~Cost |
-|---|---|---|---|
-| Gateron LP Magnetic Jade, 70-pack | 1 | Covers both halves (52) plus spares | $56 |
-| Low-profile MX-stem keycaps, 1u | ~30, or a full set | Must fit a 14.6 mm housing at your key pitch. Confirm the Voyager layout is all 1u (if so, no stabilizers). | $30–80 |
-
-Before ordering: check whether the NuPhy Air60 HE uses this same switch. If it does,
-its switches can start Part A right away and its keycaps are known to fit.
-
-## Fast (DigiKey / Mouser)
-
-| Item | Qty | Notes | ~Cost |
-|---|---|---|---|
-| DRV5055A3QDBZR | 35 | 26 + spares. Main pick: ±85 mT covers the switch's ~68 mT | $35 |
-| DRV5055A2QDBZR | 5 | Comparison only | $5 |
-| DRV5055A4QDBZR | 5 | Comparison only (fallback if A3 clips) | $5 |
-| RP2040-Zero (Waveshare) | 2 | One per half. The module avoids designing USB, crystal and flash circuitry | $10 |
-| 74HC4051 (TSSOP-16 or SOIC-16) | 5 | 4 cover 26 sensors (7 channels each), plus 1 spare. Matches the Boardloaf-HE firmware; see `pcb/PLAN-left-half.md` | $3 |
-| 0.1 µF ceramic caps, 0603/0805 | 50 | Sensor and mux decoupling | $3 |
-| USB-C socket HRO TYPE-C-31-M-12 (16-pin) | 3 | Split link socket, one per half plus a spare. LCSC C165948. Footprint `USB_C_Receptacle_HRO_TYPE-C-31-M-12` | $1 |
-| PTC resettable fuse, 1206, 500 mA hold | 3 | On the link's 5 V, one per half plus a spare | $1 |
-| USB-C to C cable, USB 2.0 data | 1 | Joins the halves. Short (~30 cm); charge-only cables have no data wires and won't work | $5 |
-| USB-C cable to PC | 1 | Probably already owned | — |
-
--Q1 (automotive) DRV5055 variants also work if the plain parts are out of stock.
-
-## Part A test kit (skip what the NuPhy covers)
+## From the NuPhy Air60 HE (have)
 
 | Item | Qty | Notes |
 |---|---|---|
-| Raspberry Pi Pico H (non-W) | 1 | Pre-soldered headers. The low-noise setting needs a non-W |
+| Gateron LP Magnetic Jade switches | 52 of its ~64 | 26 per half. Confirm they're the Magnetic Jade LP (KS-33C) before relying on them; the footprint and the 4.3 mm sensor offset assume it |
+| Keycaps, 18.3 mm | 52, including two 1.5u | K26 (lower thumb) takes a 1.5u cap on each half. Gaps checked: at least 0.75 mm between any two caps |
+
+The NuPhy won't work once its switches are out.
+
+## JLCPCB assembly: bottom side, per board
+
+| Ref | Part | LCSC | JLC type | Qty | ~Unit |
+|---|---|---|---|---|---|
+| K1–K26 | DRV5055A3QDBZR, SOT-23 | C266128 | Extended | 26 | $0.50 |
+| U2–U5 | 74HC4051PW,118 (Nexperia), TSSOP-16 | C5645 | Extended | 4 | $0.26 |
+| C1–C27, C29, C31, C33 | 100 nF X7R 0805 (YAGEO CC0805KRX7R9BB104) | C49678 | Basic | 30 | $0.01 |
+
+- **Stock:** C266128 had only 127 in stock. That covers two assembled left boards (52); recheck before ordering, and again for the right half. Pre-order is available if it runs out.
+- **Fees:** each Extended part adds a one-off fee per order (about $3 each, so about $6 here). JLC assembles a minimum of 2 boards out of the 5 PCBs.
+- **Files:** the order needs a BOM and a position (CPL) file; both can be exported from KiCad at order time.
+
+## Hand-soldered: top side (DigiKey / Mouser)
+
+| Ref | Part | Per half | Buy | Notes | ~Cost |
+|---|---|---|---|---|---|
+| U1 | Waveshare RP2040-Zero | 1 | 2 | One per half | $10 |
+| J1 | USB-C socket HRO TYPE-C-31-M-12, 16-pin | 1 | 3 | Link socket. LCSC C165948. 0.5 mm pitch: flux and a fine tip | $1 |
+| F1 | PTC resettable fuse, 1206, 500 mA hold, ≥6 V (e.g. Bourns MF-NSMF050-2) | 1 | 3 | On the link's 5 V | $1 |
+| R1–R4 | 0 Ω 0805 | 4 | 10 | ADC series resistors (filter option) | $1 |
+| R5 | 10 kΩ 0805 | 1 | 5 | Handedness strap | $1 |
+| C35 | 10 µF 0805 | 1 | 5 | Bulk decoupling by the module | $1 |
+| C28, C30, C32, C34 | 1 nF 0805 | 0 | 10 | Not fitted; only if the ADC filter is needed | $1 |
+
+These top-side parts could also go on the JLC order (C17477, C17414, C15850 are all Basic
+parts), but that means paying for two-sided assembly. They're easy 0805s by hand.
+
+## Cables, hardware and supplies
+
+| Item | Qty | Notes | ~Cost |
+|---|---|---|---|
+| USB-C to C cable, USB 2.0 data | 1 | Joins the halves. Short (~30 cm). Charge-only cables have no data wires and won't work | $5 |
+| USB-C cable to PC | 1 | Probably already owned | — |
+| M2 brass standoffs | 12 | 6 per half. Height depends on the case | $5 |
+| M2 screws, brass or nylon | 24 | Non-magnetic: steel near a sensor shifts its reading | $4 |
+| Flux (no-clean), solder wick | — | For the USB-C socket and module | $10 |
+
+## Part A test kit
+
+| Item | Qty | Notes |
+|---|---|---|
+| Raspberry Pi Pico H (non-W) | 1 | Pre-soldered headers. The low-noise setting needs a non-W. Wires to the test strip's 5-pin header |
 | Micro-USB data cable | 1 | The Pico uses micro-USB, not USB-C |
-| SOT-23 to DIP adapters | ~10 | Or solder fine wire straight to the parts |
-| Perfboard or 1.6 mm FR4 blank, ~70 × 40 mm | 1 | 1.6 mm thick, to match the real PCB |
-| Drill bits: 0.8, 1.7, 5.2 mm | 1 each | 13/64″ (5.16 mm) is fine for 5.2 mm |
-| Digital calipers | 1 | For stem height and checking the gauges |
-| Hot glue / CA glue, Kapton tape, 28–30 AWG wire | — | |
-| 74HC4051 in DIP-16 | 2 | Breadboard mux for porting the firmware before the PCB exists (gate 2 in the PCB plan) |
+| DRV5055A2QDBZR, DRV5055A4QDBZR | 5 each | Sensitivity comparison on the test strip (hand-soldered) |
+| 74HC4051 in DIP-16 | 2 | Breadboard mux for porting the firmware before the PCB exists (gate 2) |
+| Breadboard and jumper wires | 1 set | For the mux and Pico |
+| Digital calipers | 1 | Have |
 
-## Order later (fast turnaround)
+The test strip replaces the perfboard jig, so SOT-23 adapters, perfboard and the 0.8/1.7/5.2 mm
+drill bits are only needed if you build the jig instead.
 
-- **PCB and 1.2 mm plate (JLCPCB):** after the Part A results. JLC can also assemble the SMD
-  parts; check their catalogue first, since that may replace the sensors, muxes and caps above.
-- **Sensor test strips:** add to the same JLC order. Footprints with the sensor at 4.1, 4.3
-  and 4.8 mm from centre. 4.3 mm is settled (spec drawing plus a NuPhy measurement), so the
-  other two are just a cross-check; the strip's main job is now noise, crosstalk and current.
-- **Case:** after the PCB, likely 3D-printed.
+-Q1 (automotive) DRV5055 variants also work if the plain parts are out of stock.
+
+## Order sequence
+
+1. **Now (DigiKey / Mouser):** the Part A test kit, plus the hand-soldered parts, cables and hardware above.
+2. **Now (JLCPCB):** the sensor test strip (3 keys at 4.1 / 4.3 / 4.8 mm). Its 3 sensors and caps are quick to hand-solder.
+3. **After the test strip passes gates 1 and 2:** the left-half PCB with bottom-side assembly. Re-export the fab zip, BOM and CPL first.
+4. **Later:** the right half (mirrored placement, same parts), the plate if the test strip shows one is needed, and the case.
 
 ## Rough total
 
-Long-lead + fast parts: about $160–210 for the left half (most of it switches and keycaps,
-which also cover the right half). The PCB, plate and case come out of the remaining budget.
+- **DigiKey / Mouser (both halves' top parts, test kit, cables, hardware):** about $60–80.
+- **JLCPCB left half (5 PCBs, 2 assembled, plus shipping):** about $80–120. Check the live quote; the 136 × 134 mm board is over the cheapest size tier.
+- **Saved:** the switches and keycaps (about $90–140) come from the NuPhy.
