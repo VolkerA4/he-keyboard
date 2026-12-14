@@ -24,7 +24,7 @@ its switches can start Part A right away and its keycaps are known to fit.
 | DRV5055A2QDBZR | 5 | Comparison only | $5 |
 | DRV5055A4QDBZR | 5 | Comparison only (fallback if A3 clips) | $5 |
 | RP2040-Zero (Waveshare) | 2 | One per half. The module avoids designing USB, crystal and flash circuitry | $10 |
-| CD74HC4067 (SSOP-24) | 3 | 2 cover 26 sensors, plus 1 spare | $4 |
+| 74HC4051 (TSSOP-16 or SOIC-16) | 5 | 4 cover 26 sensors (7 channels each), plus 1 spare. Matches the Boardloaf-HE firmware; see `pcb/PLAN-left-half.md` | $3 |
 | 0.1 µF ceramic caps, 0603/0805 | 50 | Sensor and mux decoupling | $3 |
 | TRRS jack PJ-320A | 2 | Inter-half link; put the footprint on the left PCB now | $2 |
 | TRRS cable | 1 | Never plug or unplug it with USB connected | $5 |
@@ -43,7 +43,7 @@ its switches can start Part A right away and its keycaps are known to fit.
 | Drill bits: 0.8, 1.7, 5.2 mm | 1 each | 13/64″ (5.16 mm) is fine for 5.2 mm |
 | Digital calipers | 1 | For stem height and checking the gauges |
 | Hot glue / CA glue, Kapton tape, 28–30 AWG wire | — | |
-| CD74HC4067 breakout (optional) | 1 | For the mux-settling test only |
+| 74HC4051 in DIP-16 | 2 | Breadboard mux for porting the firmware before the PCB exists (gate 2 in the PCB plan) |
 
 ## Order later (fast turnaround)
 

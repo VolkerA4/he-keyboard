@@ -29,7 +29,7 @@ is just what the rig uses.
 - 3× Gateron LP Magnetic Jade
 - Perfboard, or a scrap 1.6 mm FR4 blank, roughly 70 × 40 mm
 - Drills: 0.8, 1.7 and 5.2 mm (5.2 mm is close to 13/64″)
-- Optional: CD74HC4067 breakout, for later mux-settling tests
+- Optional: 74HC4051 in DIP-16, for mux tests and the firmware port
 - Optional: 3D printer access for the depth gauges
 
 ## Wiring
@@ -45,8 +45,9 @@ DRV5055 DBZ (SOT-23) pinout: **1 = VCC, 2 = OUT, 3 = GND**. Confirm this against
 Power the sensors from the Pico's 3V3 so they share the ADC's reference. The sensor
 is ratiometric, so supply drift then cancels out.
 
-Mux mode (optional): CD74HC4067 S0–S3 → GP2–GP5, SIG → GP26, EN → GND, VCC → 3V3.
-In `main.py`, set `USE_MUX = True` and change each sensor's source to its mux input number.
+Mux mode (optional): 74HC4051 S0–S2 → GP6–GP8 (the keyboard's pin map), COM → GP26,
+/E → GND, VEE → GND, VCC → 3V3. In `main.py`, set `USE_MUX = True`,
+`MUX_SELECT_PINS = (6, 7, 8)`, and change each sensor's source to its mux channel (0–7).
 
 ## Building the jig
 
