@@ -38,6 +38,7 @@ for net in ET.parse(proj / "net.xml").getroot().iter("net"):
         pad_net[(node.get("ref"), node.get("pin"))] = ni
 
 LIBDIR = {"he-keyboard": userlib}
+fpref = {}
 
 
 def place(ref, x, y, rot=0, bottom=False):
@@ -68,6 +69,7 @@ def place(ref, x, y, rot=0, bottom=False):
         ni = pad_net.get((ref, pad.GetNumber()))
         if ni:
             pad.SetNet(ni)
+    fpref[ref] = fp
     return fp
 
 
@@ -83,18 +85,23 @@ def key_pos(c, r):
     return OX + c * U, OY + (r - STAGGER[c]) * U
 
 
-# Thumb 1: ~0.1 u in from and ~1.2 u below the inner column's bottom key (template estimate);
-# thumb 2: 1 u further along a 30 degree line.
-_ix, _iy = key_pos(5, 3)
-T1 = (_ix + 0.1 * U, _iy + 1.2 * U)
-T2 = (T1[0] + U * math.cos(math.radians(30)), T1[1] + U * math.sin(math.radians(30)))
-KEYPOS = [(*key_pos(c, r), 0) for c in range(6) for r in range(4)] + [(*T1, -30), (*T2, -30)]
-
-
 def local(x, y, rot, dx, dy):
     """Key-local offset (dx east, dy south) -> board coords, for a footprint rotated rot deg (CCW)."""
     t = math.radians(rot)
     return x + dx * math.cos(t) + dy * math.sin(t), y - dx * math.sin(t) + dy * math.cos(t)
+
+
+# Thumb 1: ~0.1 u in from and ~1.2 u below the inner column's bottom key (template estimate).
+# Thumb 2: 1 u further along a 30 degree line, but its keycap is longer (THUMB2_CAP u along the
+# key's own north-south axis, top edge where a 1u cap's would be) with the switch at the cap's
+# centre, so the switch sits (THUMB2_CAP - 1) / 2 u further down the key's axis.
+THUMB2_CAP = 1.5
+_ix, _iy = key_pos(5, 3)
+T1 = (_ix + 0.1 * U, _iy + 1.2 * U)
+_t2 = (T1[0] + U * math.cos(math.radians(30)), T1[1] + U * math.sin(math.radians(30)))
+T2 = local(*_t2, -30, 0, (THUMB2_CAP - 1) / 2 * U)
+KEYPOS = [(*key_pos(c, r), 0) for c in range(6) for r in range(4)] + [(*T1, -30), (*T2, -30)]
+CAP_LEN = [1.0] * 25 + [THUMB2_CAP]   # keycap length in u (north-south), for the outline
 
 
 for k, (x, y, rot) in enumerate(KEYPOS):
@@ -125,48 +132,61 @@ place("C35", 211.0, 119.0, 90)
 # PJ320D: the plug nose is the footprint's -x end, so rotate 180 to face the east edge
 place("J1", 218.0, 134.0, 180)
 
-# Parts whose courtyard edge must BE the board edge (no margin on that side)
-EDGE_FLUSH = {"U1": "top", "J1": "right"}
-
-# ---- outline: convex hull of all courtyards + margin -------------------------
-pts = []
-M = 2.5
-for fp in board.GetFootprints():
-    side = EDGE_FLUSH.get(fp.GetReference())
-    if side:  # axis-aligned parts: margin on every side except the flush one
-        bb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
-        l, t, r, b = (pcbnew.ToMM(v) for v in (bb.GetLeft(), bb.GetTop(), bb.GetRight(), bb.GetBottom()))
-        l, t, r, b = (l - (0 if side == "left" else M), t - (0 if side == "top" else M),
-                      r + (0 if side == "right" else M), b + (0 if side == "bottom" else M))
-        pts += [(l, t), (r, t), (r, b), (l, b)]
-        continue
-    for layer in (pcbnew.F_CrtYd, pcbnew.B_CrtYd):
-        poly = fp.GetCourtyard(layer)
-        for i in range(poly.OutlineCount()):
-            ol = poly.Outline(i)
-            for j in range(ol.PointCount()):
-                p = ol.CPoint(j)
-                for ex, ey in ((-M, -M), (M, -M), (M, M), (-M, M)):
-                    pts.append((pcbnew.ToMM(p.x) + ex, pcbnew.ToMM(p.y) + ey))
-pts = sorted(set((round(a, 3), round(b, 3)) for a, b in pts))
+# ---- outline: follows the keys -------------------------------------------------
+# Union of every key's 19.05 mm cell (rotated for the thumbs), the module, the filter parts and
+# the jack; gaps narrower than 2 * CLOSE are filled and all corners rounded. The module's USB-C
+# end and the jack's plug nose keep zero margin so they sit on the edge.
+CLOSE, ROUND, M = 3.0, 1.0, 1.5
+ERR = mm(0.01)
 
 
-def cross(o, a, b):
-    return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+def poly(points):
+    sp = pcbnew.SHAPE_POLY_SET()
+    sp.NewOutline()
+    for x, y in points:
+        sp.Append(mm(x), mm(y))
+    return sp
 
 
-lower, upper = [], []
-for p in pts:
-    while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
-        lower.pop()
-    lower.append(p)
-for p in reversed(pts):
-    while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
-        upper.pop()
-    upper.append(p)
-hull = lower[:-1] + upper[:-1]
+def bbox_mm(fp):
+    bb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+    return [pcbnew.ToMM(v) for v in (bb.GetLeft(), bb.GetTop(), bb.GetRight(), bb.GetBottom())]
 
-for a, b in zip(hull, hull[1:] + hull[:1]):
+
+def rect(l, t, r, b):
+    return poly([(l, t), (r, t), (r, b), (l, b)])
+
+
+outline = pcbnew.SHAPE_POLY_SET()
+for (x, y, rot), cap in zip(KEYPOS, CAP_LEN):
+    hw, hl = U / 2, cap * U / 2
+    outline.BooleanAdd(poly([local(x, y, rot, dx, dy) for dx, dy in ((-hw, -hl), (hw, -hl), (hw, hl), (-hw, hl))]))
+
+l, t, r, b = bbox_mm(fpref["U1"])
+outline.BooleanAdd(rect(l - M, t, r + M, b + M))              # USB-C end flush with the top edge
+# one strip from under the module down past the jack, holding the filter parts; the jack's
+# plug nose sets (and sits flush with) its inner edge
+jl, jt, jr, jb = bbox_mm(fpref["J1"])
+rc = [bbox_mm(fpref[ref]) for ref in ("R1", "R2", "R3", "R4", "R5", "C28", "C30", "C32", "C34", "C35")]
+outline.BooleanAdd(rect(min([v[0] for v in rc] + [jl]) - M, b, jr, jb + M))
+
+outline.Inflate(mm(CLOSE), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, ERR)   # close gaps, round inside corners
+outline.Inflate(-mm(CLOSE), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, ERR)
+outline.Inflate(-mm(ROUND), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, ERR)  # round outside corners
+outline.Inflate(mm(ROUND), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, ERR)
+outline.Simplify()
+if outline.OutlineCount() != 1:
+    raise SystemExit(f"outline has {outline.OutlineCount()} separate pieces - widen CLOSE")
+
+ol = outline.Outline(0)
+edge_pts = []
+for i in range(ol.PointCount()):  # drop near-duplicate points: KiCad rejects sub-micron segments
+    q = (pcbnew.ToMM(ol.CPoint(i).x), pcbnew.ToMM(ol.CPoint(i).y))
+    if not edge_pts or math.dist(q, edge_pts[-1]) >= 0.02:
+        edge_pts.append(q)
+while math.dist(edge_pts[0], edge_pts[-1]) < 0.02:
+    edge_pts.pop()
+for a, b in zip(edge_pts, edge_pts[1:] + edge_pts[:1]):
     s = pcbnew.PCB_SHAPE(board)
     s.SetShape(pcbnew.SHAPE_T_SEGMENT)
     s.SetStart(P(*a)); s.SetEnd(P(*b))
@@ -177,14 +197,16 @@ for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
     z = pcbnew.ZONE(board)
     z.SetLayer(layer); z.SetNet(nets["GND"])
     z.SetLocalClearance(mm(0.3)); z.SetMinThickness(mm(0.25))
-    ol = z.Outline(); ol.NewOutline()
-    for x, y in hull:
-        ol.Append(mm(x), mm(y))
+    zo = z.Outline(); zo.NewOutline()
+    for x, y in edge_pts:
+        zo.Append(mm(x), mm(y))
     board.Add(z)
 
+# draft label on the back, behind the module where nothing else is
 t = pcbnew.PCB_TEXT(board)
-t.SetText("HE split - left half - DRAFT (unrouted)")
-t.SetPosition(P(OX + 2.2 * U, OY + 3.75 * U - 1))
+t.SetText("HE split L - DRAFT")
+t.SetPosition(P(MOD_X, MOD_Y))
+t.SetTextAngleDegrees(90)
 t.SetLayer(pcbnew.B_SilkS); t.SetMirrored(True)
 t.SetTextSize(pcbnew.VECTOR2I(mm(1.5), mm(1.5))); t.SetTextThickness(mm(0.22))
 board.Add(t)
@@ -192,5 +214,5 @@ board.Add(t)
 # Zones are left unfilled: ZONE_FILLER on a NewBoard() ignores holes and edges in 10.0.8.
 # Fill afterwards with: kicad-cli pcb drc --refill-zones --save-board
 pcbnew.SaveBoard(str(pcb_path), board)
-xs, ys = [p[0] for p in hull], [p[1] for p in hull]
+xs, ys = [p[0] for p in edge_pts], [p[1] for p in edge_pts]
 print(f"saved {pcb_path.name}: {len(board.GetFootprints())} footprints, outline {max(xs)-min(xs):.1f} x {max(ys)-min(ys):.1f} mm")

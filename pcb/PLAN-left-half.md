@@ -68,7 +68,7 @@ are available. GP16 drives the module's onboard WS2812 LED; avoid it.
 | Pitch | **19.05 × 19.05 mm** (MX spacing, not Choc) | Confirmed: the bottom plate's main body is 114.4 mm wide = 6 × 19.05 |
 | Columns | 6 columns × 4 rows, no missing keys, no splay | QMK `keyboard.json` |
 | Column stagger, outer pinky → inner index (upward) | **Used: 0, 0, +0.24, +0.43, +0.08, −0.11 u**, measured from ZSA's printable template. (QMK's layout data rounds these to 0, 0, +0.25, +0.5, +0.25, 0.) | Chosen as the better source. Template measurements are good to about ±1 mm; the pinky and ring columns agree with QMK, and the middle and index columns differ by 1–3 mm |
-| Thumb keys | Below and inward of the inner column (~1.2 u and ~2.0 u down, ~0.9 u apart), both on a line at **~30°** | Angle well supported: the bottom plate's thumb-arm edge runs at 30.7°, and a review says 30°. Positions approximate |
+| Thumb keys | Thumb 1: ~0.1 u in from and ~1.2 u below the inner column's bottom key. Thumb 2: 1 u further along a **~30°** line, with a **1.5u keycap** (switch at the cap's centre, so 0.25 u further down the key's own axis) | Angle well supported: the bottom plate's thumb-arm edge runs at 30.7°, and a review says 30°. The 1.5u cap's long side is assumed to run along the key's north–south axis (`THUMB2_CAP` in the layout script). Positions approximate |
 
 Sources: `keyboards/zsa/voyager/keyboard.json` in qmk/qmk_firmware, the ZSA Voyager 1:1 PDF,
 the danieldk.eu and benfrain.com reviews, and the bottom-plate STL from ZSA's printables page
@@ -104,7 +104,7 @@ A generated first look at the whole board: full schematic (ERC clean) and every 
 | Part | Placement |
 |---|---|
 | K1–K24 | 6 columns × 4 rows at 19.05 mm, stagger from ZSA's printable template |
-| K25, K26 | Thumb keys on a 30° line |
+| K25, K26 | Thumb keys on a 30° line; K26 centred on a 1.5u keycap |
 | C1–C26 | Bottom, next to each sensor |
 | U2–U5 (74HC4051) | Bottom, in the free band between two rows: under K6, K11, K19, K24 |
 | U1 (RP2040-Zero) | Top, inner top corner, USB-C end on the top edge |
@@ -122,7 +122,7 @@ kicad-cli pcb drc --refill-zones --save-board --schematic-parity pcb/left-half/l
 
 Known gaps in the draft:
 - **Not routed.** The 26 sensor lines, select lines and power still need routing.
-- **Outline is a convex hull** around the parts, with an empty triangle bottom-left. Replace it with a proper outline (Ergogen, or traced from the Voyager bottom plate).
+- The outline follows the keys: the union of each key's cell (19.05 mm, or 1.5u long for K26), the module, and a strip holding the filter parts and jack, with gaps under 6 mm filled and all corners rounded. Compare it with the Voyager bottom-plate shape when designing the case.
 - The module's USB-C end and the TRRS jack's plug nose both sit on the board edge (the layout script keeps those two courtyard sides flush). The jack is the SMD PJ320D, hand-soldered on the top side; its nose is the footprint's −x end, hence the 180° rotation.
 - **No mounting holes** yet (M2, brass standoffs, clear of sensors).
 - **Stagger** uses the template measurements (about ±1 mm). To change it, edit `STAGGER` in `pcb/tools/layout_left_half.py` and regenerate; the thumbs follow the inner column.
