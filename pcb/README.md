@@ -25,7 +25,8 @@ on the bottom, at a fixed offset. You place keys, never separate sensors.
 Second source: on a NuPhy Air60 HE PCB (also low-profile Gateron magnetic switches,
 SOT-23 sensors on the bottom), calipers read 1.61 mm from the edge of a 5.2 mm centre hole
 to the middle of the sensor, so the sensor centre is about 2.6 + 1.61 = 4.21 mm out,
-directly south. That's within hand-measuring error of 4.30.
+directly south. That's within hand-measuring error of 4.30, so **4.30 mm is settled**; the
+test-strip variants are now only a cross-check.
 
 Variants for the test strip: `_S4.1` and `_S4.8` move the sensor 0.2 mm nearer or 0.5 mm
 further out. 4.1 mm is the nearest possible: any closer and the pads come within 0.25 mm
@@ -94,7 +95,8 @@ Then **Annotate** and run **ERC**, aiming for zero errors.
 
 - Wire J1 to the Pico: pin 1 → 3V3 (36), pin 2 → AGND (33), OUT1–3 → GP26–28.
 - Press the switches in (LED window north) and run `part-a/pico/main.py`.
-- Compare rest-to-bottom-out span across the three offsets. The best one becomes the default footprint.
+- Compare rest-to-bottom-out span across the three offsets. 4.3 should be at least as good as
+  the others; if it clearly isn't, revisit the footprint.
 
 ## Verified (KiCad 10.0.8)
 

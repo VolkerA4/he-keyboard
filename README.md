@@ -23,7 +23,7 @@ made, with GND poured on both layers; the second hides the pours so the traces s
 |---|---|
 | Sensor test rig (Part A) | Firmware, logger and jig written; waiting on parts |
 | Sensor test strip PCB | Routed, DRC clean, fab zip ready; not ordered yet |
-| Left-half PCB | Schematic, placement, outline and routing done (ERC/DRC clean), fab zip ready; held until the test strip confirms the sensor offset |
+| Left-half PCB | Schematic, placement, outline and routing done (ERC/DRC clean), fab zip ready; held until the test strip checks noise, crosstalk and sensor current |
 | Firmware | Not started (gate 2 in the plan) |
 | Right half, plate, case | Not started |
 
@@ -36,7 +36,7 @@ made, with GND poured on both layers; the second hides the pours so the traces s
 | [`pcb/README.md`](pcb/README.md) | KiCad libraries, the key footprint and the test-strip walkthrough |
 | [`pcb/PLAN-left-half.md`](pcb/PLAN-left-half.md) | Left-half design: architecture, pin map, key geometry, routing notes, gates before ordering |
 | `pcb/lib/` | Custom footprints (switch + sensor, RP2040-Zero) and symbols |
-| `pcb/test-strip/` | 3-key board testing sensor offsets of 4.1, 4.3 and 4.8 mm |
+| `pcb/test-strip/` | 3-key board for sensor tests (noise, crosstalk, current), with offsets of 4.1, 4.3 and 4.8 mm as a cross-check |
 | `pcb/left-half/` | The left-half KiCad project |
 | `pcb/tools/` | Scripts that generate the footprints, schematic, placement and routing |
 

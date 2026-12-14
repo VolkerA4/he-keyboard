@@ -152,7 +152,7 @@ Known gaps in the draft:
 
 | # | Gate | Answers |
 |---|---|---|
-| 1 | Test strip built and measured | Sensor offset (4.1 / 4.3 / 4.8), polarity, noise, crosstalk at 18 mm, sensor current, whether a plate is needed and at what height |
+| 1 | Test strip built and measured | Sensor offset cross-check (4.3 settled from the spec drawing plus a NuPhy measurement), polarity, noise, crosstalk at 18 mm, sensor current, whether a plate is needed and at what height |
 | 2 | Firmware running on the test strip | Port the Boardloaf-HE / TrueStrike42 QMK fork to a 4 × 7 mux config on a Pico with one 74HC4051 on a breadboard. Proves the pin map before the PCB exists |
 | 3 | Keycaps in hand, plus a 1:1 paper print of the layout | Keycaps clear each other at 19.05 mm, and the stagger and thumb positions feel right under your hand |
 | 4 | ~~RP2040-Zero GP29 confirmed~~ Done: GP29 is on an edge pin | Final mux count: 4 × 74HC4051 |
