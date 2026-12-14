@@ -74,14 +74,19 @@ def place(ref, x, y, rot=0, bottom=False):
 # ---- key geometry (Voyager, see pcb/PLAN-left-half.md) ----------------------
 U = 19.05
 OX, OY = 100.0, 100.0
-STAGGER = [0, 0, 0.25, 0.5, 0.25, 0]  # columns pushed up, outer pinky -> inner index (QMK values)
+# Columns pushed up, outer pinky -> inner index, measured from ZSA's printable Voyager template
+# (QMK's layout data rounds these to 0, 0, 0.25, 0.5, 0.25, 0).
+STAGGER = [0, 0, 0.24, 0.43, 0.08, -0.11]
 
 
 def key_pos(c, r):
     return OX + c * U, OY + (r - STAGGER[c]) * U
 
 
-T1 = (OX + 5.1 * U, OY + 4.2 * U)
+# Thumb 1: ~0.1 u in from and ~1.2 u below the inner column's bottom key (template estimate);
+# thumb 2: 1 u further along a 30 degree line.
+_ix, _iy = key_pos(5, 3)
+T1 = (_ix + 0.1 * U, _iy + 1.2 * U)
 T2 = (T1[0] + U * math.cos(math.radians(30)), T1[1] + U * math.sin(math.radians(30)))
 KEYPOS = [(*key_pos(c, r), 0) for c in range(6) for r in range(4)] + [(*T1, -30), (*T2, -30)]
 

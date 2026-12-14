@@ -67,14 +67,14 @@ are available. GP16 drives the module's onboard WS2812 LED; avoid it.
 |---|---|---|
 | Pitch | **19.05 × 19.05 mm** (MX spacing, not Choc) | Confirmed: the bottom plate's main body is 114.4 mm wide = 6 × 19.05 |
 | Columns | 6 columns × 4 rows, no missing keys, no splay | QMK `keyboard.json` |
-| Column stagger, outer pinky → inner index (upward) | QMK: 0, 0, +0.25, +0.5, +0.25, 0 u. ZSA PDF measured: 0, 0, +0.24, +0.43, +0.08, −0.11 u | Pinky columns agree. QMK rounds to 0.25 u, so the ring and index values are uncertain |
+| Column stagger, outer pinky → inner index (upward) | **Used: 0, 0, +0.24, +0.43, +0.08, −0.11 u**, measured from ZSA's printable template. (QMK's layout data rounds these to 0, 0, +0.25, +0.5, +0.25, 0.) | Chosen as the better source. Template measurements are good to about ±1 mm; the pinky and ring columns agree with QMK, and the middle and index columns differ by 1–3 mm |
 | Thumb keys | Below and inward of the inner column (~1.2 u and ~2.0 u down, ~0.9 u apart), both on a line at **~30°** | Angle well supported: the bottom plate's thumb-arm edge runs at 30.7°, and a review says 30°. Positions approximate |
 
 Sources: `keyboards/zsa/voyager/keyboard.json` in qmk/qmk_firmware, the ZSA Voyager 1:1 PDF,
 the danieldk.eu and benfrain.com reviews, and the bottom-plate STL from ZSA's printables page
 (`voyager_stl.zip`). ZSA hasn't published PCB files. The STL zip contains only the left and
 right bottom plates: they confirm the pitch and the thumb angle, but have no switch cut-outs,
-so the ring/index stagger stays an estimate. Settle it by measuring a real Voyager (or a
+so the middle/index stagger comes from the template measurement. Check it on a real Voyager (or a
 printed paper mock-up of our layout) before fab.
 
 Copying the layout is fine, including for selling later: key layouts are functional, and
@@ -103,7 +103,7 @@ A generated first look at the whole board: full schematic (ERC clean) and every 
 
 | Part | Placement |
 |---|---|
-| K1–K24 | 6 columns × 4 rows at 19.05 mm, QMK stagger |
+| K1–K24 | 6 columns × 4 rows at 19.05 mm, stagger from ZSA's printable template |
 | K25, K26 | Thumb keys on a 30° line |
 | C1–C26 | Bottom, next to each sensor |
 | U2–U5 (74HC4051) | Bottom, in the free band between two rows: under K6, K11, K19, K24 |
@@ -125,7 +125,7 @@ Known gaps in the draft:
 - **Outline is a convex hull** around the parts, with an empty triangle bottom-left. Replace it with a proper outline (Ergogen, or traced from the Voyager bottom plate).
 - The module's USB-C end and the TRRS jack's plug nose both sit on the board edge (the layout script keeps those two courtyard sides flush). The jack is the SMD PJ320D, hand-soldered on the top side; its nose is the footprint's −x end, hence the 180° rotation.
 - **No mounting holes** yet (M2, brass standoffs, clear of sensors).
-- **Ring/index stagger** uses the QMK values; adjust after the paper mock-up.
+- **Stagger** uses the template measurements (about ±1 mm). To change it, edit `STAGGER` in `pcb/tools/layout_left_half.py` and regenerate; the thumbs follow the inner column.
 - **Under the module**: the RP2040-Zero has exposed test pads on its underside. Keep the carrier's top layer under it to solder mask only (no exposed copper or vias).
 
 ## Parked for later (can be done before the test strip arrives)
@@ -139,7 +139,7 @@ Known gaps in the draft:
 |---|---|---|
 | 1 | Test strip built and measured | Sensor offset (4.1 / 4.3 / 4.8), polarity, noise, crosstalk at 18 mm, sensor current, whether a plate is needed and at what height |
 | 2 | Firmware running on the test strip | Port the Boardloaf-HE / TrueStrike42 QMK fork to a 4 × 7 mux config on a Pico with one 74HC4051 on a breadboard. Proves the pin map before the PCB exists |
-| 3 | Keycaps in hand, plus a 1:1 paper print of the layout | Keycaps clear each other at 19.05 mm, and the ring/index stagger and thumb positions feel right under your hand |
+| 3 | Keycaps in hand, plus a 1:1 paper print of the layout | Keycaps clear each other at 19.05 mm, and the stagger and thumb positions feel right under your hand |
 | 4 | ~~RP2040-Zero GP29 confirmed~~ Done: GP29 is on an edge pin | Final mux count: 4 × 74HC4051 |
 | 5 | Parts at LCSC | JLC assembly of DRV5055A3 and 74HC4051 (TSSOP-16 or SOIC-16) |
 
