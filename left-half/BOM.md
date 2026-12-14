@@ -30,7 +30,7 @@ The NuPhy won't work once its switches are out.
 
 - **Stock:** C266128 had only 127 in stock. That covers two assembled left boards (52); recheck before ordering, and again for the right half. Pre-order is available if it runs out.
 - **Fees:** each Extended part adds a one-off fee per order (about $3 each, so about $6 here). JLC assembles a minimum of 2 boards out of the 5 PCBs.
-- **Files:** the order needs a BOM and a position (CPL) file; both can be exported from KiCad at order time.
+- **Files:** the order needs a BOM and a position (CPL) file. `pcb/tools/jlc_assembly_files.py` writes both into `pcb/left-half/fab/`. It places each sensor at its own pads, not at the switch centre. Check JLC's placement preview: each sensor's single pin (3, GND) must sit on the single pad.
 
 ## Hand-soldered: top side (DigiKey / Mouser)
 

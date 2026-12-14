@@ -136,6 +136,8 @@ kicad-cli sch export netlist --format kicadxml --output pcb/left-half/net.xml pc
 freerouting-cli -de left-half.dsn -do left-half.ses -mp 100
 "C:/Program Files/KiCad/10.0/bin/python.exe" pcb/tools/route_left_half.py import pcb/left-half/left-half.kicad_pcb left-half.ses
 kicad-cli pcb drc --refill-zones --save-board --schematic-parity pcb/left-half/left-half.kicad_pcb
+# JLC assembly files (bottom side): BOM and CPL into the fab folder
+"C:/Program Files/KiCad/10.0/bin/python.exe" pcb/tools/jlc_assembly_files.py pcb/left-half/left-half.kicad_pcb pcb/left-half/fab
 ```
 
 Known gaps in the draft:
