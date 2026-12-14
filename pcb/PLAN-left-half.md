@@ -106,7 +106,7 @@ warning: the link socket's trimmed silkscreen differs from the library footprint
 | Part | Placement |
 |---|---|
 | K1–K24 | 6 columns × 4 rows at 19.05 mm, stagger from ZSA's printable template |
-| K25, K26 | Thumb keys on a 30° line; K26 centred on a 1.5u keycap |
+| K25, K26 | Thumb keys on a 30° line; K26 centred on a 1.5u keycap, nudged 1.5 mm out along the line and 1.3 mm down (`THUMB2_NUDGE`) to match ZSA's 1:1 printable. Overlaid on that printable, all 26 key centres agree within 0.3 mm |
 | C1–C26 | Bottom, next to each sensor |
 | U2–U5 (74HC4051) | Bottom, in the free band between two rows: under K6, K11, K19, K24 |
 | U1 (RP2040-Zero) | Top, inner top corner, USB-C end on the top edge |
@@ -117,12 +117,14 @@ warning: the link socket's trimmed silkscreen differs from the library footprint
 
 Routing: Freerouting CLI v2.6.0 (`freerouting-cli-2.6.0-windows-x64.zip` from the official GitHub
 release, SHA-256 checked; kept outside the repo). The board is routed without GND pours, so GND
-gets real traces, then the pours are added with solid pad connections. 91 vias, about 3.4 m of
+gets real traces, then the pours are added with solid pad connections. 93 vias, about 3.5 m of
 track. The link socket's D+/D− ties (its interleaved A6/B6 and A7/B7 pads) are pre-routed and
-locked by the layout script, since Freerouting can't untangle them with the socket at 30°. The export step hands Freerouting an outline inset by 0.4 mm, since it otherwise ignores
-KiCad's 0.5 mm copper-to-edge rule. Rules: 0.2 mm tracks and 0.15 mm clearance, with a 0.15 mm minimum where tracks neck
-into the mux pins (JLCPCB's minimum is 0.127 mm). GND stubs under 0.15 mm are dropped because
-the pour covers them.
+locked by the layout script, since Freerouting can't untangle them with the socket at 30°. The
+export step hands Freerouting an outline inset by 0.4 mm, since it otherwise ignores KiCad's
+0.5 mm copper-to-edge rule. Rules: 0.2 mm tracks and 0.15 mm clearance, with a 0.13 mm minimum
+where tracks neck into the mux pins (JLCPCB's minimum is 0.127 mm). Freerouting necks a few GND
+stubs below that; the import step widens them to 0.13 mm rather than dropping them, because the
+pour can't always reach a pad between fine-pitch pins.
 
 Regenerate it (only into a fresh folder: the layout script refuses to touch an existing board):
 
@@ -160,7 +162,7 @@ Known gaps in the draft:
 |---|---|---|
 | 1 | Test strip built and measured | Sensor offset cross-check (4.3 settled from the spec drawing plus a NuPhy measurement), polarity, noise, crosstalk at 18 mm, sensor current, whether a plate is needed and at what height |
 | 2 | Firmware running on the test strip | Port the Boardloaf-HE / TrueStrike42 QMK fork to a 4 × 7 mux config on a Pico with one 74HC4051 on a breadboard. Proves the pin map before the PCB exists |
-| 3 | Keycaps in hand, plus a 1:1 paper print of the layout | ~~Keycaps clear each other~~ Done: NuPhy caps are 18.3 mm, leaving at least 0.75 mm between any two caps (thumb K25 to K24: 1.21 mm). Still to do: the stagger and thumb positions feel right under your hand, using `docs/print/layout-1to1.pdf` (`pcb/tools/print_layout.py`) |
+| 3 | Keycaps in hand, plus a 1:1 paper print of the layout | ~~Keycaps clear each other~~ Done: NuPhy caps are 18.3 mm, leaving at least 0.75 mm between any two caps (thumb K25 to K24: 1.21 mm; K25 to K26: 2.25 mm). Still to do: the stagger and thumb positions feel right under your hand, using `docs/print/layout-1to1.pdf` (`pcb/tools/print_layout.py`) |
 | 4 | ~~RP2040-Zero GP29 confirmed~~ Done: GP29 is on an edge pin | Final mux count: 4 × 74HC4051 |
 | 5 | Parts at LCSC | JLC assembly of DRV5055A3 and 74HC4051 (TSSOP-16 or SOIC-16) |
 

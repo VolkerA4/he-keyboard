@@ -94,12 +94,15 @@ def local(x, y, rot, dx, dy):
 # Thumb 1: ~0.1 u in from and ~1.2 u below the inner column's bottom key (template estimate).
 # Thumb 2: 1 u further along a 30 degree line, but its keycap is longer (THUMB2_CAP u along the
 # key's own north-south axis, top edge where a 1u cap's would be) with the switch at the cap's
-# centre, so the switch sits (THUMB2_CAP - 1) / 2 u further down the key's axis.
+# centre, so the switch sits (THUMB2_CAP - 1) / 2 u further down the key's axis. THUMB2_NUDGE
+# (mm along the thumb row, mm down the key's axis) is the extra offset that matches ZSA's 1:1
+# printable, where thumb 2 sits slightly further out and lower than one plain key pitch.
 THUMB2_CAP = 1.5
+THUMB2_NUDGE = (1.5, 1.3)
 _ix, _iy = key_pos(5, 3)
 T1 = (_ix + 0.1 * U, _iy + 1.2 * U)
 _t2 = (T1[0] + U * math.cos(math.radians(30)), T1[1] + U * math.sin(math.radians(30)))
-T2 = local(*_t2, -30, 0, (THUMB2_CAP - 1) / 2 * U)
+T2 = local(*_t2, -30, THUMB2_NUDGE[0], (THUMB2_CAP - 1) / 2 * U + THUMB2_NUDGE[1])
 KEYPOS = [(*key_pos(c, r), 0) for c in range(6) for r in range(4)] + [(*T1, -30), (*T2, -30)]
 CAP_LEN = [1.0] * 25 + [THUMB2_CAP]   # keycap length in u (north-south), for the outline
 

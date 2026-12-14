@@ -65,26 +65,27 @@ elif cmd == "import":
     length = sum(pcbnew.ToMM(t.GetLength()) for t in tracks)
     print(f"imported {other}: {len(tracks)} track segments ({length:.0f} mm), {len(vias)} vias; GND pours added")
 
-    # Freerouting necks tracks down to squeeze into the TSSOP mux pins. GND stubs thinner than
-    # the fab minimum are redundant with the solid pour connection: drop them. Done on the file
-    # text, since deleting items through the SWIG bindings is unreliable in 10.0.8.
+    # Freerouting necks tracks down to squeeze into the TSSOP mux pins. Widen GND stubs thinner
+    # than the board minimum up to it: the pour can't always reach a pad between fine-pitch pins,
+    # so dropping them can strand a pad. DRC then confirms the wider stub still clears. Done on
+    # the file text, since editing items through the SWIG bindings is unreliable in 10.0.8.
     import re
-    MIN_GND = 0.15
+    MIN_GND = 0.13   # above JLCPCB's 0.127 mm minimum; the board's min_track_width matches
     text = open(pcb_path, encoding="utf-8").read()
     seg = re.compile(r'\t\(segment\n(?:\t\t.*\n)*?\t\)\n')
-    dropped = 0
+    widened = 0
 
-    def keep(m):
-        global dropped
+    def widen(m):
+        global widened
         w = float(re.search(r'\(width ([\d.]+)\)', m.group(0)).group(1))
         if '(net "GND")' in m.group(0) and w < MIN_GND:
-            dropped += 1
-            return ""
+            widened += 1
+            return re.sub(r'\(width [\d.]+\)', f'(width {MIN_GND})', m.group(0))
         return m.group(0)
 
-    text = seg.sub(keep, text)
+    text = seg.sub(widen, text)
     open(pcb_path, "w", encoding="utf-8", newline="\n").write(text)
-    print(f"dropped {dropped} GND stub(s) narrower than {MIN_GND} mm")
+    print(f"widened {widened} GND stub(s) narrower than {MIN_GND} mm")
 
 else:
     raise SystemExit(f"unknown command {cmd!r}")
