@@ -77,7 +77,9 @@ right bottom plates: they confirm the pitch and the thumb angle, but have no swi
 so the ring/index stagger stays an estimate. Settle it by measuring a real Voyager (or a
 printed paper mock-up of our layout) before fab.
 
-Copying the Voyager layout is fine for a personal build. Revisit this before selling.
+Copying the layout is fine, including for selling later: key layouts are functional, and
+other boards (e.g. the Mechboards Forager) are based on the Voyager layout too. Just don't
+use ZSA's name, the "Voyager" name, or their branding.
 
 ## Layout approach
 
@@ -107,7 +109,7 @@ Hierarchical sheets:
 ## Licences (if selling later)
 
 - Boardloaf-HE hardware is CC BY-SA 4.0: designing this PCB from scratch, rather than copying their KiCad files, keeps it unencumbered.
-- The key layout copies the ZSA Voyager. Check ZSA's position, or change the layout, before selling.
+- The key layout copies the ZSA Voyager. That's fine; avoid the Voyager/ZSA name and branding.
 - The firmware is GPL-3.0: selling boards running it is fine, as long as the modified source is published.
 
 ## Milestones
