@@ -61,9 +61,27 @@ returns a known value.
 - Plate: 1.2 mm with 14.0 mm cutouts, *if* the test strip shows the switches need one. The plate-to-PCB spacing also comes from the test strip.
 - Mounting: M2 holes between keys, kept clear of sensor zones.
 
+## Key geometry (copied from the ZSA Voyager)
+
+| | Value | Confidence |
+|---|---|---|
+| Pitch | **19.05 × 19.05 mm** (MX spacing, not Choc) | Confirmed: the bottom plate's main body is 114.4 mm wide = 6 × 19.05 |
+| Columns | 6 columns × 4 rows, no missing keys, no splay | QMK `keyboard.json` |
+| Column stagger, outer pinky → inner index (upward) | QMK: 0, 0, +0.25, +0.5, +0.25, 0 u. ZSA PDF measured: 0, 0, +0.24, +0.43, +0.08, −0.11 u | Pinky columns agree. QMK rounds to 0.25 u, so the ring and index values are uncertain |
+| Thumb keys | Below and inward of the inner column (~1.2 u and ~2.0 u down, ~0.9 u apart), both on a line at **~30°** | Angle well supported: the bottom plate's thumb-arm edge runs at 30.7°, and a review says 30°. Positions approximate |
+
+Sources: `keyboards/zsa/voyager/keyboard.json` in qmk/qmk_firmware, the ZSA Voyager 1:1 PDF,
+the danieldk.eu and benfrain.com reviews, and the bottom-plate STL from ZSA's printables page
+(`voyager_stl.zip`). ZSA hasn't published PCB files. The STL zip contains only the left and
+right bottom plates: they confirm the pitch and the thumb angle, but have no switch cut-outs,
+so the ring/index stagger stays an estimate. Settle it by measuring a real Voyager (or a
+printed paper mock-up of our layout) before fab.
+
+Copying the Voyager layout is fine for a personal build. Revisit this before selling.
+
 ## Layout approach
 
-1. **Key positions in Ergogen**: column stagger, thumb cluster, outline, plate cutouts. Use our own stagger, inspired by the Voyager but not copied, so selling it later stays clean. Default pitch is 18 mm, confirmed once keycaps arrive.
+1. **Key positions in Ergogen**: Voyager stagger (above), thumb cluster, outline, plate cutouts, at 19.05 mm pitch.
 2. **Placement by script**: Ergogen exports key points (`points.yaml`), and a pcbnew script places the HE footprints from them. This reuses the test-strip script approach, so mirroring for the right half is one transform.
 3. **Routing in KiCad**: done by hand with the interactive router, with me reviewing. Freerouting is an option for a first pass.
 4. Check, as on the test strip: ERC, DRC with schematic parity, 3D view, and drill and outline checks on the Gerbers.
@@ -82,13 +100,14 @@ Hierarchical sheets:
 |---|---|---|
 | 1 | Test strip built and measured | Sensor offset (4.1 / 4.3 / 4.8), polarity, noise, crosstalk at 18 mm, sensor current, whether a plate is needed and at what height |
 | 2 | Firmware running on the test strip | Port the Boardloaf-HE / TrueStrike42 QMK fork to a 4 × 7 mux config on a Pico with one 74HC4051 on a breadboard. Proves the pin map before the PCB exists |
-| 3 | Keycaps in hand | Final key pitch (18 vs 19.05 mm) |
+| 3 | Keycaps in hand, plus a 1:1 paper print of the layout | Keycaps clear each other at 19.05 mm, and the ring/index stagger and thumb positions feel right under your hand |
 | 4 | RP2040-Zero GP29 confirmed | Final mux count |
 | 5 | Parts at LCSC | JLC assembly of DRV5055A3 and 74HC4051 (TSSOP-16 or SOIC-16) |
 
 ## Licences (if selling later)
 
 - Boardloaf-HE hardware is CC BY-SA 4.0: designing this PCB from scratch, rather than copying their KiCad files, keeps it unencumbered.
+- The key layout copies the ZSA Voyager. Check ZSA's position, or change the layout, before selling.
 - The firmware is GPL-3.0: selling boards running it is fine, as long as the modified source is published.
 
 ## Milestones
