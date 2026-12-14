@@ -122,7 +122,12 @@ kicad-cli pcb drc --refill-zones --save-board --schematic-parity pcb/left-half/l
 
 Known gaps in the draft:
 - **Not routed.** The 26 sensor lines, select lines and power still need routing.
-- The outline follows the keys: the union of each key's cell (19.05 mm, or 1.5u long for K26), the module, and a strip holding the filter parts and jack, with gaps under 6 mm filled and all corners rounded. Compare it with the Voyager bottom-plate shape when designing the case.
+- The outline is a Voyager-like silhouette: the union of each key's cell (19.05 mm, or 1.5u long for K26), the module, and a strip for the filter parts and jack, plus straightening fills drawn from the outline sketches:
+  - **Top:** flat across the outer pinky column, then a diagonal up from the boundary between columns 1 and 2 (`TOP_DIAG_START`) to USB-C level, then straight across.
+  - **Inner side:** flush with the jack, then a diagonal in to a vertical in line with thumb 2's top corner, then along thumb 2's upper edge.
+  - **Bottom:** flat at the pinky-column bottom to column 3's bottom-right corner, then a diagonal down until directly above thumb 1's outer corner, then straight down to it.
+  - **Between the thumbs:** a vertical step.
+  Every diagonal runs at the thumb arm's angle (`DIAG_ANGLE` = 30° in the layout script), so all edges are horizontal, vertical, 30° or square to 30°. All corners are rounded. Compare it with the Voyager bottom-plate shape when designing the case.
 - The module's USB-C end and the TRRS jack's plug nose both sit on the board edge (the layout script keeps those two courtyard sides flush). The jack is the SMD PJ320D, hand-soldered on the top side; its nose is the footprint's −x end, hence the 180° rotation.
 - **No mounting holes** yet (M2, brass standoffs, clear of sensors).
 - **Stagger** uses the template measurements (about ±1 mm). To change it, edit `STAGGER` in `pcb/tools/layout_left_half.py` and regenerate; the thumbs follow the inner column.

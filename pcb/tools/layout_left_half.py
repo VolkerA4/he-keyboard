@@ -170,6 +170,49 @@ jl, jt, jr, jb = bbox_mm(fpref["J1"])
 rc = [bbox_mm(fpref[ref]) for ref in ("R1", "R2", "R3", "R4", "R5", "C28", "C30", "C32", "C34", "C35")]
 outline.BooleanAdd(rect(min([v[0] for v in rc] + [jl]) - M, b, jr, jb + M))
 
+# ---- edge fills: straighten the outline into a Voyager-like silhouette --------
+def cell_corners(i):
+    """The 4 corners of key i's keycap cell, as a dict of its west/east/north/south-most points."""
+    x, y, rot = KEYPOS[i]
+    hw, hl = U / 2, CAP_LEN[i] * U / 2
+    pts_ = [local(x, y, rot, dx, dy) for dx, dy in ((-hw, -hl), (hw, -hl), (hw, hl), (-hw, hl))]
+    return dict(W=min(pts_), E=max(pts_), N=min(pts_, key=lambda p: p[1]), S=max(pts_, key=lambda p: p[1]))
+
+
+T1c, T2c = cell_corners(24), cell_corners(25)
+h = U / 2
+y_top = bbox_mm(fpref["U1"])[1]          # USB-C end of the module
+x_inner = jr                             # jack's plug nose
+y_low = OY + 3 * U + h                   # bottom of the pinky columns
+# Every diagonal edge uses the thumb arm's angle, so the outline reads as one family of lines
+DIAG_ANGLE = 30.0
+NOTCH_ANGLE = ARM_ANGLE = DIAG_ANGLE
+tan = lambda a: math.tan(math.radians(a))
+# top: flat across the outer pinky column, then up at DIAG_ANGLE from the boundary between
+# columns 1 and 2 (TOP_DIAG_START, in u from column 1's centre) to the USB-C level, then across
+TOP_DIAG_START = 0.5
+y0 = OY - h
+xd = OX + TOP_DIAG_START * U
+outline.BooleanAdd(poly([(OX - h, y0), (xd, y0), (xd + (y0 - y_top) / tan(DIAG_ANGLE), y_top),
+                         (x_inner, y_top), (x_inner, OY + U), (OX - h, OY + U)]))
+# inner side: straight down past the jack, in at NOTCH_ANGLE to a vertical in line with thumb 2's
+# north corner, down to that corner (thumb 2's own upper edge then runs out to its east corner)
+y_j = jb + M
+x_v = T2c["N"][0]
+outline.BooleanAdd(poly([(OX + 5 * U, OY), (x_inner, OY), (x_inner, y_j),
+                         (x_v, y_j + (x_inner - x_v) * tan(NOTCH_ANGLE)), T2c["N"], T1c["N"],
+                         (OX + 5 * U, T1c["N"][1])]))
+# bottom: flat at the pinky-column bottom to column 3's bottom-right corner, then down parallel to
+# the thumb arm (ARM_ANGLE) until directly above thumb 1's west corner, then straight down to it
+x_b = OX + 3 * U + h
+outline.BooleanAdd(poly([(OX + U + h, OY + 3 * U), (OX + U + h, y_low), (x_b, y_low),
+                         (T1c["W"][0], y_low + (T1c["W"][0] - x_b) * tan(ARM_ANGLE)), T1c["W"], T1c["N"],
+                         (OX + 5 * U, OY + 3 * U)]))
+# between the thumbs: vertical from thumb 1's bottom edge down to thumb 2's west corner
+_sw, _se = T1c["W"], T1c["S"]
+_y_on_t1 = _sw[1] + (T2c["W"][0] - _sw[0]) * (_se[1] - _sw[1]) / (_se[0] - _sw[0])
+outline.BooleanAdd(poly([(T2c["W"][0], _y_on_t1), T1c["S"], T1c["E"], T2c["W"]]))
+
 outline.Inflate(mm(CLOSE), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, ERR)   # close gaps, round inside corners
 outline.Inflate(-mm(CLOSE), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, ERR)
 outline.Inflate(-mm(ROUND), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, ERR)  # round outside corners
