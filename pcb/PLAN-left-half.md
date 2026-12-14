@@ -11,7 +11,7 @@ placement.
                                    │ COM outputs        ▲ S0–S2 shared
                                    ▼                    │
                          RP2040-Zero  GP26–GP29 (ADC)   GP6, GP7, GP8
-                                   │ GP14 serial ── TRRS (PJ320D) ── right half
+                                   │ GP14 serial, 5 V ── USB-C link socket ── right half
                                    │ GP15 handedness strap
                                    └ USB-C (on module) ── PC
 ```
@@ -23,9 +23,9 @@ placement.
 | MCU | Waveshare RP2040-Zero module | No USB, crystal or flash circuit to design; Boardloaf-HE uses it |
 | Mux | **4 × 74HC4051**, select lines shared | Same scheme as the Boardloaf-HE firmware (3 muxes on GP26–28, select GP6–8). We add a 4th mux on GP29, so the port is mostly config: 4 rows × 7 columns instead of 3 × 6 |
 | Sensor | DRV5055A3 (final variant from the test strip) | ±85 mT range at 3.3 V |
-| Split link | TRRS, single-wire serial on GP14, handedness on GP15 | Matches the Boardloaf-HE `keyboard.json`. Also route GP13 to the spare TRRS ring for full-duplex later |
+| Split link | Second USB-C socket used as a plain cable (not USB): serial on D+ (GP14), spare serial on D− (GP13), 5 V on VBUS, handedness on GP15 | Serial pins match the Boardloaf-HE `keyboard.json`. Any USB 2.0 C-to-C data cable works; safer to plug than TRRS, whose contacts short while sliding in. 5 V (not 3.3 V) is shared so each half's own regulator powers only its half |
 | Layers | 2-layer, GND pour both sides | Enough for 26 analog lines. Fall back to 4-layer (cheap at JLC) if routing gets cramped |
-| Assembly | All SMD parts on the **bottom** (sensors, muxes, caps); module and TRRS hand-soldered | One-sided JLC assembly is cheapest; 26 SOT-23s by hand is tedious |
+| Assembly | All SMD parts on the **bottom** (sensors, muxes, caps); module and link socket hand-soldered | One-sided JLC assembly is cheapest; 26 SOT-23s by hand is tedious |
 
 This replaces the 2 × CD74HC4067 idea in `left-half/BOM.md`: the 4067 would need a 4th
 select line and a different matrix layout in firmware.
@@ -36,10 +36,11 @@ select line and a different matrix layout in firmware.
 |---|---|
 | GP26, GP27, GP28, GP29 | ADC ← mux U1–U4 COM |
 | GP6, GP7, GP8 | Mux S0, S1, S2 (all four muxes) |
-| GP14 | Split serial (TRRS tip) |
-| GP13 | Spare second serial wire (TRRS ring 2), for full duplex later |
+| GP14 | Split serial (link D+) |
+| GP13 | Spare second serial wire (link D−), for full duplex later |
 | GP15 | Handedness: strap to GND on the left PCB, 3V3 on the right |
-| 3V3 / GND | Sensors, muxes, TRRS VCC |
+| 3V3 / GND | Sensors, muxes |
+| 5V | Link VBUS, through a 500 mA polyfuse (F1) |
 
 Mux enable (/E) tied to GND. Unused mux channel 7 on each mux tied to GND, so a stray read
 returns a known value.
@@ -51,7 +52,7 @@ are available. GP16 drives the module's onboard WS2812 LED; avoid it.
 
 - 100 nF at every sensor (as on the test strip), 100 nF per mux, 10 µF bulk near the module.
 - Footprints for an optional RC filter at each ADC pin (series 0 Ω fitted, 1 nF to GND not fitted), so filtering can be added without a respin.
-- Power: 26 × ~6 mA ≈ 160 mA per half, ~320 mA for both halves through one USB port. Confirm the sensor current (ICC) on the test strip. Power-gating the sensors isn't planned unless that number is worse.
+- Power: the DRV5055 draws 2 mA typical, 4 mA max at 3.3 V (TI datasheet), so 26 sensors take ~52 mA (max ~104 mA). With the RP2040, flash and LED, each half needs roughly 85 mA typical, ~195 mA worst case, from its module's own 3.3 V regulator (RT9013-33 on Waveshare's schematic). Only 5 V crosses the link, so one regulator never powers both halves. Keep the sensors on the module's 3.3 V: the DRV5055 is ratiometric and the RP2040's ADC reference is that same rail (200 Ω + 2.2 µF filter), so supply drift cancels; a separate sensor regulator would break that. Confirm ICC on the test strip, and cap the LED brightness in firmware.
 - Polarity: Boardloaf's firmware assumes the reading *falls* when pressed and notes polarity may need a firmware fix. The test strip shows which way the DRV5055 goes.
 
 ## Mechanical rules
@@ -94,12 +95,13 @@ Hierarchical sheets:
 - `keys`: 26 × HE_Key plus decoupling, grouped by mux
 - `mux`: 4 × 74HC4051
 - `mcu`: RP2040-Zero, strap, RC footprints
-- `split`: TRRS jack
+- `split`: USB-C link socket and polyfuse
 
 ## Draft KiCad project (`pcb/left-half/`)
 
 A generated board: full schematic (ERC clean), every part placed, and autorouted with
-Freerouting. DRC is fully clean: 0 violations, 0 unconnected pads, schematic parity OK.
+Freerouting. DRC is clean: 0 errors, 0 unconnected pads, schematic parity OK (one expected
+warning: the link socket's trimmed silkscreen differs from the library footprint).
 
 | Part | Placement |
 |---|---|
@@ -109,13 +111,14 @@ Freerouting. DRC is fully clean: 0 violations, 0 unconnected pads, schematic par
 | U2–U5 (74HC4051) | Bottom, in the free band between two rows: under K6, K11, K19, K24 |
 | U1 (RP2040-Zero) | Top, inner top corner, USB-C end on the top edge |
 | R1–R4, C28–C34 (DNP), R5, C35 | Top, below the module |
-| J1 (TRRS) | Top, inner edge below the module, plug opening facing out |
+| J1 (USB-C link), F1 (polyfuse) | Top, inner edge below the module, socket mouth flush with the edge, marked LINK on the silkscreen |
 | H1–H6 (M2 holes) | Two at the pinky-column junctions, one under the top edge, two near the bottom, one in the inner strip. Board-only (not in the schematic) |
 
 Routing: Freerouting CLI v2.6.0 (`freerouting-cli-2.6.0-windows-x64.zip` from the official GitHub
 release, SHA-256 checked; kept outside the repo). The board is routed without GND pours, so GND
-gets real traces, then the pours are added with solid pad connections. 94 vias, about 3.4 m of
-track. Rules: 0.2 mm tracks and 0.15 mm clearance, with a 0.15 mm minimum where tracks neck
+gets real traces, then the pours are added with solid pad connections. 107 vias, about 3.3 m of
+track. The export step hands Freerouting an outline inset by 0.4 mm, since it otherwise ignores
+KiCad's 0.5 mm copper-to-edge rule. Rules: 0.2 mm tracks and 0.15 mm clearance, with a 0.15 mm minimum where tracks neck
 into the mux pins (JLCPCB's minimum is 0.127 mm). GND stubs under 0.15 mm are dropped because
 the pour covers them.
 
@@ -133,13 +136,14 @@ kicad-cli pcb drc --refill-zones --save-board --schematic-parity pcb/left-half/l
 
 Known gaps in the draft:
 - **Routing is automatic**: complete and DRC-clean, but not hand-tidied. On the top layer, one strip of GND pour enclosed by parallel tracks is dropped as an unconnected island (harmless).
-- The outline is a Voyager-like silhouette: the union of each key's cell (19.05 mm, or 1.5u long for K26), the module, and a strip for the filter parts and jack, plus straightening fills drawn from the outline sketches:
+- The outline is a Voyager-like silhouette: the union of each key's cell (19.05 mm, or 1.5u long for K26), the module, and a strip for the filter parts and link socket, plus straightening fills drawn from the outline sketches:
   - **Top:** flat across the outer pinky column, then a diagonal up from the boundary between columns 1 and 2 (`TOP_DIAG_START`) to USB-C level, then straight across.
-  - **Inner side:** flush with the jack, then a diagonal in to a vertical in line with thumb 2's top corner, then along thumb 2's upper edge.
+  - **Inner side:** flush with the link socket's mouth, then a diagonal in to a vertical in line with thumb 2's top corner, then along thumb 2's upper edge.
   - **Bottom:** flat at the pinky-column bottom to column 3's bottom-right corner, then a diagonal down until directly above thumb 1's outer corner, then straight down to it.
   - **Between the thumbs:** a vertical step.
   Every diagonal runs at the thumb arm's angle (`DIAG_ANGLE` = 30° in the layout script), so all edges are horizontal, vertical, 30° or square to 30°. All corners are rounded. Compare it with the Voyager bottom-plate shape when designing the case.
-- The module's USB-C end and the TRRS jack's plug nose both sit on the board edge (the layout script keeps those two courtyard sides flush). The jack is the SMD PJ320D, hand-soldered on the top side; its nose is the footprint's −x end, hence the 180° rotation.
+- The module's USB-C end and the link socket's mouth both sit on the board edge. The socket is the HRO TYPE-C-31-M-12 (16-pin, hand-soldered on the top side); its mouth is the footprint's +y end, hence the 90° rotation. Its stock silkscreen runs past the mouth, so the layout script trims it, which makes DRC note that the footprint differs from the library copy.
+- **Link safety:** use only one USB cable, into either half's module. CC is left open, so a PC plugged into a LINK socket by mistake never powers it; but a linked half pushes 5 V onto a PC port if the link cable goes to the PC. The polyfuse limits a short while plugging.
 - **Stagger** uses the template measurements (about ±1 mm). To change it, edit `STAGGER` in `pcb/tools/layout_left_half.py` and regenerate; the thumbs follow the inner column.
 - **Under the module**: the RP2040-Zero has exposed test pads on its underside. Keep the carrier's top layer under it to solder mask only (no exposed copper or vias).
 

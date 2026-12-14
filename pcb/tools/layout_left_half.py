@@ -121,7 +121,7 @@ for u, k in MUX_KEY.items():
     cx, cy = local(x, y, rot, 5.6, -8.0)
     place(MUX_CAP[u], cx, cy, rot + 90, bottom=True)
 
-# module, filter parts, strap, bulk cap, TRRS: inner edge, top side
+# module, filter parts, strap, bulk cap, link socket and fuse: inner edge, top side
 MOD_X, MOD_Y = 214.0, 92.5   # high enough that the USB-C end lies on the board's top edge
 place("U1", MOD_X, MOD_Y)
 for i, (r, c) in enumerate([("R1", "C28"), ("R2", "C30"), ("R3", "C32"), ("R4", "C34")]):
@@ -129,8 +129,12 @@ for i, (r, c) in enumerate([("R1", "C28"), ("R2", "C30"), ("R3", "C32"), ("R4", 
     place(c, 206.5 + 4.5 * i, 114.0, 90)
 place("R5", 206.5, 119.0, 90)
 place("C35", 211.0, 119.0, 90)
-# PJ320D: the plug nose is the footprint's -x end, so rotate 180 to face the east edge
-place("J1", 218.0, 134.0, 180)
+# USB-C link socket: its mouth is the footprint's +y end, so rotate 90 to face the east edge.
+# LINK_FRONT is the mouth's distance from the footprint origin (the F.Fab body edge); the board
+# edge goes there, so a plug's overmould clears the PCB.
+LINK_FRONT = 3.65
+place("J1", 223.13, 134.0, 90)
+place("F1", 213.5, 132.0, 90)
 
 # ---- mounting holes (M2, board-only: not in the schematic) --------------------
 # Use brass standoffs and non-magnetic screws: steel near a sensor shifts its readings.
@@ -140,7 +144,7 @@ HOLES = [
     (OX + 4 * U, OY - 0.08 * U - U / 2 - 4.2),            # above column 5, under the top edge
     (OX + 3 * U, OY + (3 - 0.43) * U + U / 2 + 4.1),      # below column 4
     (OX + 4 * U, OY + (3 - 0.08) * U + U / 2 + 3.5),      # below column 5, above the bottom diagonal
-    (216.5, 124.5),                                       # inner strip, between filter parts and jack
+    (216.5, 124.5),                                       # inner strip, between filter parts and link socket
 ]
 for i, (x, y) in enumerate(HOLES):
     fp = pcbnew.FootprintLoad(str(stock / "MountingHole.pretty"), "MountingHole_2.2mm_M2")
@@ -154,8 +158,8 @@ for i, (x, y) in enumerate(HOLES):
 
 # ---- outline: follows the keys -------------------------------------------------
 # Union of every key's 19.05 mm cell (rotated for the thumbs), the module, the filter parts and
-# the jack; gaps narrower than 2 * CLOSE are filled and all corners rounded. The module's USB-C
-# end and the jack's plug nose keep zero margin so they sit on the edge.
+# the link socket; gaps narrower than 2 * CLOSE are filled and all corners rounded. The module's
+# USB-C end and the link socket's mouth keep zero margin so they sit on the edge.
 CLOSE, ROUND, M = 3.0, 1.0, 1.5
 ERR = mm(0.01)
 
@@ -184,10 +188,16 @@ for (x, y, rot), cap in zip(KEYPOS, CAP_LEN):
 
 l, t, r, b = bbox_mm(fpref["U1"])
 outline.BooleanAdd(rect(l - M, t, r + M, b + M))              # USB-C end flush with the top edge
-# one strip from under the module down past the jack, holding the filter parts; the jack's
-# plug nose sets (and sits flush with) its inner edge
-jl, jt, jr, jb = bbox_mm(fpref["J1"])
-rc = [bbox_mm(fpref[ref]) for ref in ("R1", "R2", "R3", "R4", "R5", "C28", "C30", "C32", "C34", "C35")]
+# one strip from under the module down past the link socket, holding the filter parts; the
+# socket's mouth sets (and sits flush with) its inner edge
+jl, jt, _, jb = bbox_mm(fpref["J1"])
+jr = pcbnew.ToMM(fpref["J1"].GetPosition().x) + LINK_FRONT
+for g in fpref["J1"].GraphicalItems():   # the stock silk runs to the courtyard, past the mouth: trim it
+    if g.GetLayer() == pcbnew.F_SilkS and g.GetShape() == pcbnew.SHAPE_T_SEGMENT:
+        for get, put in ((g.GetStart, g.SetStart), (g.GetEnd, g.SetEnd)):
+            v = get()
+            put(pcbnew.VECTOR2I(min(v.x, mm(jr - 0.3)), v.y))
+rc =[bbox_mm(fpref[ref]) for ref in ("R1", "R2", "R3", "R4", "R5", "C28", "C30", "C32", "C34", "C35", "F1")]
 outline.BooleanAdd(rect(min([v[0] for v in rc] + [jl]) - M, b, jr, jb + M))
 
 # ---- edge fills: straighten the outline into a Voyager-like silhouette --------
@@ -202,7 +212,7 @@ def cell_corners(i):
 T1c, T2c = cell_corners(24), cell_corners(25)
 h = U / 2
 y_top = bbox_mm(fpref["U1"])[1]          # USB-C end of the module
-x_inner = jr                             # jack's plug nose
+x_inner = jr                             # link socket's mouth
 y_low = OY + 3 * U + h                   # bottom of the pinky columns
 # Every diagonal edge uses the thumb arm's angle, so the outline reads as one family of lines
 DIAG_ANGLE = 30.0
@@ -215,7 +225,7 @@ y0 = OY - h
 xd = OX + TOP_DIAG_START * U
 outline.BooleanAdd(poly([(OX - h, y0), (xd, y0), (xd + (y0 - y_top) / tan(DIAG_ANGLE), y_top),
                          (x_inner, y_top), (x_inner, OY + U), (OX - h, OY + U)]))
-# inner side: straight down past the jack, in at NOTCH_ANGLE to a vertical in line with thumb 2's
+# inner side: straight down past the link socket, in at NOTCH_ANGLE to a vertical in line with thumb 2's
 # north corner, down to that corner (thumb 2's own upper edge then runs out to its east corner)
 y_j = jb + M
 x_v = T2c["N"][0]
@@ -274,6 +284,15 @@ t.SetPosition(P(MOD_X, MOD_Y))
 t.SetTextAngleDegrees(90)
 t.SetLayer(pcbnew.B_SilkS); t.SetMirrored(True)
 t.SetTextSize(pcbnew.VECTOR2I(mm(1.5), mm(1.5))); t.SetTextThickness(mm(0.22))
+board.Add(t)
+
+# mark the link socket so it isn't mistaken for the module's USB port
+t = pcbnew.PCB_TEXT(board)
+t.SetText("LINK")
+t.SetPosition(P(216.3, 137.0))
+t.SetTextAngleDegrees(90)
+t.SetLayer(pcbnew.F_SilkS)
+t.SetTextSize(pcbnew.VECTOR2I(mm(1.2), mm(1.2))); t.SetTextThickness(mm(0.18))
 board.Add(t)
 
 # Zones are left unfilled: ZONE_FILLER on a NewBoard() ignores holes and edges in 10.0.8.

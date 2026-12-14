@@ -20,7 +20,24 @@ if cmd == "export":
         raise SystemExit("board has zones - regenerate it with layout_left_half.py --no-zones")
     if not pcbnew.ExportSpecctraDSN(board, other):
         raise SystemExit("DSN export failed")
-    print("exported", other)
+    # Freerouting keeps only its normal track clearance from the outline, short of KiCad's 0.5 mm
+    # copper-to-edge rule. Hand it an outline inset by EDGE_MARGIN instead of the real one.
+    import re
+    EDGE_MARGIN = 0.4
+    outline = pcbnew.SHAPE_POLY_SET()
+    if not board.GetBoardPolygonOutlines(outline, False) or outline.OutlineCount() != 1:
+        raise SystemExit("could not read a single closed board outline")
+    outline.Inflate(-pcbnew.FromMM(EDGE_MARGIN), pcbnew.CORNER_STRATEGY_ROUND_ALL_CORNERS, pcbnew.FromMM(0.01))
+    ol = outline.Outline(0)
+    pts = [(pcbnew.ToMM(ol.CPoint(i).x) * 1000, -pcbnew.ToMM(ol.CPoint(i).y) * 1000) for i in range(ol.PointCount())]
+    pts.append(pts[0])
+    path = "(path pcb 0 " + " ".join(f"{x:.1f} {y:.1f}" for x, y in pts) + ")"
+    dsn = open(other, encoding="utf-8").read()
+    dsn, n = re.subn(r"(\(boundary\s*)\(path pcb 0 [^)]*\)", lambda m: m.group(1) + path, dsn, count=1)
+    if n != 1:
+        raise SystemExit("no boundary path found in the DSN")
+    open(other, "w", encoding="utf-8", newline="\n").write(dsn)
+    print("exported", other, f"(outline inset {EDGE_MARGIN} mm for routing)")
 
 elif cmd == "import":
     if not pcbnew.ImportSpecctraSES(board, other):

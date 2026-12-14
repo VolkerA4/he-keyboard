@@ -26,8 +26,9 @@ its switches can start Part A right away and its keycaps are known to fit.
 | RP2040-Zero (Waveshare) | 2 | One per half. The module avoids designing USB, crystal and flash circuitry | $10 |
 | 74HC4051 (TSSOP-16 or SOIC-16) | 5 | 4 cover 26 sensors (7 channels each), plus 1 spare. Matches the Boardloaf-HE firmware; see `pcb/PLAN-left-half.md` | $3 |
 | 0.1 µF ceramic caps, 0603/0805 | 50 | Sensor and mux decoupling | $3 |
-| TRRS jack PJ320D (SMD) | 3 | One per half plus a spare. Matches the KiCad footprint `Jack_3.5mm_PJ320D_Horizontal` | $2 |
-| TRRS cable | 1 | Never plug or unplug it with USB connected | $5 |
+| USB-C socket HRO TYPE-C-31-M-12 (16-pin) | 3 | Split link socket, one per half plus a spare. LCSC C165948. Footprint `USB_C_Receptacle_HRO_TYPE-C-31-M-12` | $1 |
+| PTC resettable fuse, 1206, 500 mA hold | 3 | On the link's 5 V, one per half plus a spare | $1 |
+| USB-C to C cable, USB 2.0 data | 1 | Joins the halves. Short (~30 cm); charge-only cables have no data wires and won't work | $5 |
 | USB-C cable to PC | 1 | Probably already owned | — |
 
 -Q1 (automotive) DRV5055 variants also work if the plain parts are out of stock.

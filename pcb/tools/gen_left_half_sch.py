@@ -29,11 +29,12 @@ LIBS = {
     "he-keyboard": repo / "pcb/lib/he-keyboard.kicad_sym",
     "Device": symdir / "Device.kicad_sym",
     "74xx": symdir / "74xx.kicad_sym",
-    "Connector_Audio": symdir / "Connector_Audio.kicad_sym",
+    "Connector": symdir / "Connector.kicad_sym",
     "power": symdir / "power.kicad_sym",
 }
 USED = ["he-keyboard:HE_Key", "he-keyboard:RP2040_Zero", "Device:C", "Device:R", "74xx:74HC4051",
-        "Connector_Audio:AudioJack4", "power:+3V3", "power:GND", "power:PWR_FLAG"]
+        "Device:Polyfuse", "Connector:USB_C_Receptacle_USB2.0_16P", "power:+3V3", "power:+5V", "power:GND",
+        "power:PWR_FLAG"]
 libsyms, PINS = [], {}
 for lid in USED:
     lib, name = lid.split(":")
@@ -94,7 +95,7 @@ def power(kind, x, y):
         ref, vy = "#FLG01", -3.81
     else:
         pwr_n[0] += 1
-        ref, vy = f"#PWR{pwr_n[0]:03d}", (-3.556 if kind == "+3V3" else 3.81)
+        ref, vy = f"#PWR{pwr_n[0]:03d}", (-3.556 if kind in ("+3V3", "+5V") else 3.81)
     symbol(f"power:{kind}", ref, kind, x, y, [("Reference", ref, 0, 0, None, True), ("Value", kind, 0, vy, None, False),
                                                ("Footprint", "", 0, 0, None, True), ("Datasheet", "", 0, 0, None, True),
                                                ("Description", "", 0, 0, None, True)])
@@ -198,12 +199,14 @@ for num, (px, py, ang) in PINS[MOD].items():
         label(GP_NET[num], x, y, ang)
     elif num == "21":
         power("+3V3", x, y)
+    elif num == "23":
+        power("+5V", x, y)   # module 5V pin = its USB VBUS; shared with the other half over the link
     elif num == "22":
         power("GND", x, y)
         wire(x, y, x + 10.16, y)
         power("PWR_FLAG", x + 10.16, y)
     else:
-        no_connect(x, y)  # 5V and unused GPIOs
+        no_connect(x, y)  # unused GPIOs
 
 # handedness strap (left half: GP15 pulled low)
 symbol("Device:R", "R5", "10k", 365.76, 139.7, std_props("R5", "10k", "Resistor_SMD:R_0805_2012Metric", "Handedness strap: to GND on the left PCB, to 3V3 on the right"))
@@ -215,18 +218,31 @@ cnum += 1
 cap(f"C{cnum}", "10uF", 381.0, 139.7)
 
 # ---- split link -----------------------------------------------------------
-JX, JY = 355.6, 177.8
-symbol("Connector_Audio:AudioJack4", "J1", "TRRS", JX, JY, std_props("J1", "TRRS", "Connector_Audio:Jack_3.5mm_PJ320D_Horizontal",
-                                                                      "Split link: T serial, R1 spare serial, R2 3V3, S GND", rx=-2.54, ry=-8.89, vx=-2.54, vy=6.35))
-for num, net in (("T", "SPLIT"), ("R1", "SPLIT_AUX")):
-    x, y, a = pin_end("Connector_Audio:AudioJack4", JX, JY, num)
+# A second USB-C socket used as a plain cable, not USB: any USB 2.0 C-to-C data cable joins the
+# halves. A6/B6 and A7/B7 are tied so the plug works either way up. CC is left open, so a PC or
+# charger plugged in here by mistake never supplies power. VBUS carries 5 V from whichever half is
+# on USB, through a polyfuse so a short while plugging can't take down the host port.
+USBC = "Connector:USB_C_Receptacle_USB2.0_16P"
+JX, JY = 355.6, 185.42
+symbol(USBC, "J1", "LINK", JX, JY, std_props("J1", "LINK", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+                                            "Split link (not USB): D+ serial, D- spare serial, VBUS 5 V, CC open",
+                                            rx=-15.24, ry=-24.13, vx=-15.24, vy=27.94))
+for num, net in (("A6", "SPLIT"), ("B6", "SPLIT"), ("A7", "SPLIT_AUX"), ("B7", "SPLIT_AUX"), ("A4", "VLINK")):
+    x, y, a = pin_end(USBC, JX, JY, num)   # VBUS pins are stacked: one label joins all four
     label(net, x, y, a)
-x, y, _ = pin_end("Connector_Audio:AudioJack4", JX, JY, "R2"); wire(x, y, x + 15.24, y); power("+3V3", x + 15.24, y)
-x, y, _ = pin_end("Connector_Audio:AudioJack4", JX, JY, "S"); wire(x, y, x + 22.86, y); power("GND", x + 22.86, y)
+for num in ("A5", "B5", "A8", "B8"):
+    no_connect(*pin_end(USBC, JX, JY, num)[:2])
+power("GND", *pin_end(USBC, JX, JY, "A1")[:2])   # stacked GND pins
+power("GND", *pin_end(USBC, JX, JY, "SH")[:2])
+FX, FY = 381.0, 177.8
+symbol("Device:Polyfuse", "F1", "500mA", FX, FY, std_props("F1", "500mA", "Fuse:Fuse_1206_3216Metric",
+                                                           "Resettable fuse on the link's 5 V, 500 mA hold"))
+x, y, a = pin_end("Device:Polyfuse", FX, FY, "1"); power("+5V", x, y)
+x, y, a = pin_end("Device:Polyfuse", FX, FY, "2"); label("VLINK", x, y, a)
 
 doc = ["(kicad_sch", "\t(version 20260306)", '\t(generator "eeschema")', '\t(generator_version "10.0")',
        f"\t(uuid {ROOT})", '\t(paper "A3")',
-       '\t(title_block (title "HE split keyboard - left half (DRAFT)") (comment 1 "26 keys, 4 x 74HC4051 -> RP2040-Zero GP26-29, TRRS split link") (comment 2 "Generated draft: verify before fab"))',
+       '\t(title_block (title "HE split keyboard - left half (DRAFT)") (comment 1 "26 keys, 4 x 74HC4051 -> RP2040-Zero GP26-29, USB-C split link") (comment 2 "Generated draft: verify before fab"))',
        "\t(lib_symbols", *("\t\t" + s.replace("\n", "\n\t\t") for s in libsyms), "\t)",
        *items, '\t(sheet_instances (path "/" (page "1")))', "\t(embedded_fonts no)", ")"]
 out.write_text("\n".join(doc) + "\n", newline="\n")

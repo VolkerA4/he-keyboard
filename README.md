@@ -46,7 +46,7 @@ made, with GND poured on both layers; the second hides the pours so the traces s
 - **Sensors:** DRV5055A3 (SOT-23) on the bottom, 4.30 mm south of each switch centre
 - **MCU:** Waveshare RP2040-Zero (USB-C on the module)
 - **Muxes:** 4 × 74HC4051 into GP26–GP29
-- **Split link:** TRRS (PJ320D), single-wire serial on GP14
+- **Split link:** a second USB-C socket used as a plain cable (serial on GP14, 5 V shared); any USB 2.0 C-to-C data cable
 - **PCB:** 2 layers, 1.6 mm, all SMD parts on the bottom side
 
 Use brass standoffs and non-magnetic screws to avoid interference with sensors.
