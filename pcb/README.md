@@ -17,10 +17,15 @@ on the bottom, at a fixed offset. You place keys, never separate sensors.
 |---|---|---|
 | Locating pegs | 2× Ø1.70 NPTH, 10.15 mm apart | Gateron spec p4 / p7 |
 | Centre hole (housing boss) | Ø5.20 NPTH | p4 / p7 |
-| Sensor centre | **4.30 mm south** of the switch centre | p4 dimension |
+| Sensor centre | **4.30 mm south** of the switch centre | p4 dimension; NuPhy Air60 HE measures ~4.2 (below) |
 | Sensor | DRV5055 SOT-23 on **B.Cu**, long axis north–south | KiCad stock SOT-23 pads |
 | Pads | 1 VCC, 2 OUT, 3 GND (DRV5055 pinout) | |
 | North | LED-window side (arrow on F.Fab) | |
+
+Second source: on a NuPhy Air60 HE PCB (also low-profile Gateron magnetic switches,
+SOT-23 sensors on the bottom), calipers read 1.61 mm from the edge of a 5.2 mm centre hole
+to the middle of the sensor, so the sensor centre is about 2.6 + 1.61 = 4.21 mm out,
+directly south. That's within hand-measuring error of 4.30.
 
 Variants for the test strip: `_S4.1` and `_S4.8` move the sensor 0.2 mm nearer or 0.5 mm
 further out. 4.1 mm is the nearest possible: any closer and the pads come within 0.25 mm
