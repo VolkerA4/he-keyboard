@@ -98,8 +98,8 @@ Hierarchical sheets:
 
 ## Draft KiCad project (`pcb/left-half/`)
 
-A generated first look at the whole board: full schematic (ERC clean) and every part placed
-(DRC clean apart from the expected unconnected pads, since nothing is routed yet).
+A generated board: full schematic (ERC clean), every part placed, and autorouted with
+Freerouting. DRC is fully clean: 0 violations, 0 unconnected pads, schematic parity OK.
 
 | Part | Placement |
 |---|---|
@@ -110,18 +110,29 @@ A generated first look at the whole board: full schematic (ERC clean) and every 
 | U1 (RP2040-Zero) | Top, inner top corner, USB-C end on the top edge |
 | R1–R4, C28–C34 (DNP), R5, C35 | Top, below the module |
 | J1 (TRRS) | Top, inner edge below the module, plug opening facing out |
+| H1–H6 (M2 holes) | Two at the pinky-column junctions, one under the top edge, two near the bottom, one in the inner strip. Board-only (not in the schematic) |
+
+Routing: Freerouting CLI v2.6.0 (`freerouting-cli-2.6.0-windows-x64.zip` from the official GitHub
+release, SHA-256 checked; kept outside the repo). The board is routed without GND pours, so GND
+gets real traces, then the pours are added with solid pad connections. 94 vias, about 3.4 m of
+track. Rules: 0.2 mm tracks and 0.15 mm clearance, with a 0.15 mm minimum where tracks neck
+into the mux pins (JLCPCB's minimum is 0.127 mm). GND stubs under 0.15 mm are dropped because
+the pour covers them.
 
 Regenerate it (only into a fresh folder: the layout script refuses to touch an existing board):
 
 ```bash
 python pcb/tools/gen_left_half_sch.py . "C:/Program Files/KiCad/10.0/share/kicad/symbols" pcb/left-half/left-half.kicad_sch <root uuid from the existing .kicad_sch>
 kicad-cli sch export netlist --format kicadxml --output pcb/left-half/net.xml pcb/left-half/left-half.kicad_sch
-"C:/Program Files/KiCad/10.0/bin/python.exe" pcb/tools/layout_left_half.py pcb/left-half pcb/lib
+"C:/Program Files/KiCad/10.0/bin/python.exe" pcb/tools/layout_left_half.py pcb/left-half pcb/lib --no-zones
+"C:/Program Files/KiCad/10.0/bin/python.exe" pcb/tools/route_left_half.py export pcb/left-half/left-half.kicad_pcb left-half.dsn
+freerouting-cli -de left-half.dsn -do left-half.ses -mp 100
+"C:/Program Files/KiCad/10.0/bin/python.exe" pcb/tools/route_left_half.py import pcb/left-half/left-half.kicad_pcb left-half.ses
 kicad-cli pcb drc --refill-zones --save-board --schematic-parity pcb/left-half/left-half.kicad_pcb
 ```
 
 Known gaps in the draft:
-- **Not routed.** The 26 sensor lines, select lines and power still need routing.
+- **Routing is automatic**: complete and DRC-clean, but not hand-tidied. On the top layer, one strip of GND pour enclosed by parallel tracks is dropped as an unconnected island (harmless).
 - The outline is a Voyager-like silhouette: the union of each key's cell (19.05 mm, or 1.5u long for K26), the module, and a strip for the filter parts and jack, plus straightening fills drawn from the outline sketches:
   - **Top:** flat across the outer pinky column, then a diagonal up from the boundary between columns 1 and 2 (`TOP_DIAG_START`) to USB-C level, then straight across.
   - **Inner side:** flush with the jack, then a diagonal in to a vertical in line with thumb 2's top corner, then along thumb 2's upper edge.
@@ -129,7 +140,6 @@ Known gaps in the draft:
   - **Between the thumbs:** a vertical step.
   Every diagonal runs at the thumb arm's angle (`DIAG_ANGLE` = 30° in the layout script), so all edges are horizontal, vertical, 30° or square to 30°. All corners are rounded. Compare it with the Voyager bottom-plate shape when designing the case.
 - The module's USB-C end and the TRRS jack's plug nose both sit on the board edge (the layout script keeps those two courtyard sides flush). The jack is the SMD PJ320D, hand-soldered on the top side; its nose is the footprint's −x end, hence the 180° rotation.
-- **No mounting holes** yet (M2, brass standoffs, clear of sensors).
 - **Stagger** uses the template measurements (about ±1 mm). To change it, edit `STAGGER` in `pcb/tools/layout_left_half.py` and regenerate; the thumbs follow the inner column.
 - **Under the module**: the RP2040-Zero has exposed test pads on its underside. Keep the carrier's top layer under it to solder mask only (no exposed copper or vias).
 

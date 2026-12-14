@@ -132,6 +132,26 @@ place("C35", 211.0, 119.0, 90)
 # PJ320D: the plug nose is the footprint's -x end, so rotate 180 to face the east edge
 place("J1", 218.0, 134.0, 180)
 
+# ---- mounting holes (M2, board-only: not in the schematic) --------------------
+# Use brass standoffs and non-magnetic screws: steel near a sensor shifts its readings.
+HOLES = [
+    (OX + 0.5 * U, OY + 0.5 * U),                         # pinky columns line up: 4-key junctions
+    (OX + 0.5 * U, OY + 2.5 * U),
+    (OX + 4 * U, OY - 0.08 * U - U / 2 - 4.2),            # above column 5, under the top edge
+    (OX + 3 * U, OY + (3 - 0.43) * U + U / 2 + 4.1),      # below column 4
+    (OX + 4 * U, OY + (3 - 0.08) * U + U / 2 + 3.5),      # below column 5, above the bottom diagonal
+    (216.5, 124.5),                                       # inner strip, between filter parts and jack
+]
+for i, (x, y) in enumerate(HOLES):
+    fp = pcbnew.FootprintLoad(str(stock / "MountingHole.pretty"), "MountingHole_2.2mm_M2")
+    fp.SetFPID(pcbnew.LIB_ID("MountingHole", "MountingHole_2.2mm_M2"))
+    fp.SetReference(f"H{i + 1}")
+    fp.SetBoardOnly(True)
+    fp.SetExcludedFromBOM(True)
+    fp.SetExcludedFromPosFiles(True)
+    board.Add(fp)
+    fp.SetPosition(P(x, y))
+
 # ---- outline: follows the keys -------------------------------------------------
 # Union of every key's 19.05 mm cell (rotated for the thumbs), the module, the filter parts and
 # the jack; gaps narrower than 2 * CLOSE are filled and all corners rounded. The module's USB-C
@@ -236,10 +256,12 @@ for a, b in zip(edge_pts, edge_pts[1:] + edge_pts[:1]):
     s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(mm(0.1))
     board.Add(s)
 
-for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+ADD_ZONES = "--no-zones" not in sys.argv  # route without pours, then add them (route_left_half.py)
+for layer in ((pcbnew.F_Cu, pcbnew.B_Cu) if ADD_ZONES else ()):
     z = pcbnew.ZONE(board)
     z.SetLayer(layer); z.SetNet(nets["GND"])
     z.SetLocalClearance(mm(0.3)); z.SetMinThickness(mm(0.25))
+    z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
     zo = z.Outline(); zo.NewOutline()
     for x, y in edge_pts:
         zo.Append(mm(x), mm(y))
