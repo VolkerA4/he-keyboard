@@ -107,9 +107,9 @@ A generated first look at the whole board: full schematic (ERC clean) and every 
 | K25, K26 | Thumb keys on a 30° line |
 | C1–C26 | Bottom, next to each sensor |
 | U2–U5 (74HC4051) | Bottom, in the free band between two rows: under K6, K11, K19, K24 |
-| U1 (RP2040-Zero) | Top, inner top corner |
+| U1 (RP2040-Zero) | Top, inner top corner, USB-C end on the top edge |
 | R1–R4, C28–C34 (DNP), R5, C35 | Top, below the module |
-| J1 (TRRS) | Top, inner edge below the module |
+| J1 (TRRS) | Top, inner edge below the module, plug opening facing out |
 
 Regenerate it (only into a fresh folder: the layout script refuses to touch an existing board):
 
@@ -123,8 +123,7 @@ kicad-cli pcb drc --refill-zones --save-board --schematic-parity pcb/left-half/l
 Known gaps in the draft:
 - **Not routed.** The 26 sensor lines, select lines and power still need routing.
 - **Outline is a convex hull** around the parts, with an empty triangle bottom-left. Replace it with a proper outline (Ergogen, or traced from the Voyager bottom plate).
-- **USB-C isn't at the board edge**: move the module so the connector sits flush with or past the edge.
-- **TRRS jack orientation** isn't checked: the plug opening must face the board edge. The jack is the SMD PJ320D (decided), so it's hand-soldered on the top side.
+- The module's USB-C end and the TRRS jack's plug nose both sit on the board edge (the layout script keeps those two courtyard sides flush). The jack is the SMD PJ320D, hand-soldered on the top side; its nose is the footprint's −x end, hence the 180° rotation.
 - **No mounting holes** yet (M2, brass standoffs, clear of sensors).
 - **Ring/index stagger** uses the QMK values; adjust after the paper mock-up.
 - **Under the module**: the RP2040-Zero has exposed test pads on its underside. Keep the carrier's top layer under it to solder mask only (no exposed copper or vias).

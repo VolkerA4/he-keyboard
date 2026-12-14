@@ -110,25 +110,38 @@ for u, k in MUX_KEY.items():
     place(MUX_CAP[u], cx, cy, rot + 90, bottom=True)
 
 # module, filter parts, strap, bulk cap, TRRS: inner edge, top side
-MOD_X, MOD_Y = 214.0, 102.0
+MOD_X, MOD_Y = 214.0, 92.5   # high enough that the USB-C end lies on the board's top edge
 place("U1", MOD_X, MOD_Y)
 for i, (r, c) in enumerate([("R1", "C28"), ("R2", "C30"), ("R3", "C32"), ("R4", "C34")]):
-    place(r, 206.5 + 4.5 * i, 119.0, 90)
-    place(c, 206.5 + 4.5 * i, 124.0, 90)
-place("R5", 206.5, 129.0, 90)
-place("C35", 211.0, 129.0, 90)
-place("J1", 214.0, 145.0, 0)
+    place(r, 206.5 + 4.5 * i, 109.0, 90)
+    place(c, 206.5 + 4.5 * i, 114.0, 90)
+place("R5", 206.5, 119.0, 90)
+place("C35", 211.0, 119.0, 90)
+# PJ320D: the plug nose is the footprint's -x end, so rotate 180 to face the east edge
+place("J1", 218.0, 134.0, 180)
+
+# Parts whose courtyard edge must BE the board edge (no margin on that side)
+EDGE_FLUSH = {"U1": "top", "J1": "right"}
 
 # ---- outline: convex hull of all courtyards + margin -------------------------
 pts = []
+M = 2.5
 for fp in board.GetFootprints():
+    side = EDGE_FLUSH.get(fp.GetReference())
+    if side:  # axis-aligned parts: margin on every side except the flush one
+        bb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+        l, t, r, b = (pcbnew.ToMM(v) for v in (bb.GetLeft(), bb.GetTop(), bb.GetRight(), bb.GetBottom()))
+        l, t, r, b = (l - (0 if side == "left" else M), t - (0 if side == "top" else M),
+                      r + (0 if side == "right" else M), b + (0 if side == "bottom" else M))
+        pts += [(l, t), (r, t), (r, b), (l, b)]
+        continue
     for layer in (pcbnew.F_CrtYd, pcbnew.B_CrtYd):
         poly = fp.GetCourtyard(layer)
         for i in range(poly.OutlineCount()):
             ol = poly.Outline(i)
             for j in range(ol.PointCount()):
                 p = ol.CPoint(j)
-                for ex, ey in ((-2.5, -2.5), (2.5, -2.5), (2.5, 2.5), (-2.5, 2.5)):
+                for ex, ey in ((-M, -M), (M, -M), (M, M), (-M, M)):
                     pts.append((pcbnew.ToMM(p.x) + ex, pcbnew.ToMM(p.y) + ey))
 pts = sorted(set((round(a, 3), round(b, 3)) for a, b in pts))
 
