@@ -44,8 +44,8 @@ select line and a different matrix layout in firmware.
 Mux enable (/E) tied to GND. Unused mux channel 7 on each mux tied to GND, so a stray read
 returns a known value.
 
-**To confirm:** that the RP2040-Zero brings GP29 out to a usable pad. If it doesn't, use
-3 × 74HC4051 (24 keys) plus one key on a direct ADC, or 2 × CD74HC4067 with a 4th select line.
+**Confirmed:** the RP2040-Zero brings GP29 (ADC3) out on the west edge, so all four ADC inputs
+are available. GP16 drives the module's onboard WS2812 LED; avoid it.
 
 ### Analog details
 
@@ -96,6 +96,44 @@ Hierarchical sheets:
 - `mcu`: RP2040-Zero, strap, RC footprints
 - `split`: TRRS jack
 
+## Draft KiCad project (`pcb/left-half/`)
+
+A generated first look at the whole board: full schematic (ERC clean) and every part placed
+(DRC clean apart from the expected unconnected pads, since nothing is routed yet).
+
+| Part | Placement |
+|---|---|
+| K1–K24 | 6 columns × 4 rows at 19.05 mm, QMK stagger |
+| K25, K26 | Thumb keys on a 30° line |
+| C1–C26 | Bottom, next to each sensor |
+| U2–U5 (74HC4051) | Bottom, in the free band between two rows: under K6, K11, K19, K24 |
+| U1 (RP2040-Zero) | Top, inner top corner |
+| R1–R4, C28–C34 (DNP), R5, C35 | Top, below the module |
+| J1 (TRRS) | Top, inner edge below the module |
+
+Regenerate it (only into a fresh folder: the layout script refuses to touch an existing board):
+
+```bash
+python pcb/tools/gen_left_half_sch.py . "C:/Program Files/KiCad/10.0/share/kicad/symbols" pcb/left-half/left-half.kicad_sch <root uuid from the existing .kicad_sch>
+kicad-cli sch export netlist --format kicadxml --output pcb/left-half/net.xml pcb/left-half/left-half.kicad_sch
+"C:/Program Files/KiCad/10.0/bin/python.exe" pcb/tools/layout_left_half.py pcb/left-half pcb/lib
+kicad-cli pcb drc --refill-zones --save-board --schematic-parity pcb/left-half/left-half.kicad_pcb
+```
+
+Known gaps in the draft:
+- **Not routed.** The 26 sensor lines, select lines and power still need routing.
+- **Outline is a convex hull** around the parts, with an empty triangle bottom-left. Replace it with a proper outline (Ergogen, or traced from the Voyager bottom plate).
+- **USB-C isn't at the board edge**: move the module so the connector sits flush with or past the edge.
+- **TRRS jack orientation** isn't checked: the plug opening must face the board edge. The draft uses the SMD PJ320D footprint, while the BOM lists the through-hole PJ-320A, so pick one.
+- **No mounting holes** yet (M2, brass standoffs, clear of sensors).
+- **Ring/index stagger** uses the QMK values; adjust after the paper mock-up.
+- **Under the module**: the RP2040-Zero has exposed test pads on its underside. Keep the carrier's top layer under it to solder mask only (no exposed copper or vias).
+
+## Parked for later (can be done before the test strip arrives)
+
+- [x] Confirm the RP2040-Zero exposes GP29 on a usable pad (gate 4): yes, GP29/ADC3 is the 4th pin on the west edge (Waveshare pinout)
+- [ ] Port the Boardloaf-HE / TrueStrike42 QMK fork to a 4 × 7 mux config on a Pico with a 74HC4051 on a breadboard (gate 2)
+
 ## Gates before ordering the left-half PCB
 
 | # | Gate | Answers |
@@ -103,7 +141,7 @@ Hierarchical sheets:
 | 1 | Test strip built and measured | Sensor offset (4.1 / 4.3 / 4.8), polarity, noise, crosstalk at 18 mm, sensor current, whether a plate is needed and at what height |
 | 2 | Firmware running on the test strip | Port the Boardloaf-HE / TrueStrike42 QMK fork to a 4 × 7 mux config on a Pico with one 74HC4051 on a breadboard. Proves the pin map before the PCB exists |
 | 3 | Keycaps in hand, plus a 1:1 paper print of the layout | Keycaps clear each other at 19.05 mm, and the ring/index stagger and thumb positions feel right under your hand |
-| 4 | RP2040-Zero GP29 confirmed | Final mux count |
+| 4 | ~~RP2040-Zero GP29 confirmed~~ Done: GP29 is on an edge pin | Final mux count: 4 × 74HC4051 |
 | 5 | Parts at LCSC | JLC assembly of DRV5055A3 and 74HC4051 (TSSOP-16 or SOIC-16) |
 
 ## Licences (if selling later)

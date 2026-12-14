@@ -125,6 +125,51 @@ def boss_clearance(sy):
     return (near_x ** 2 + near_y ** 2) ** 0.5 - BOSS_D / 2
 
 
+# Waveshare RP2040-Zero (dimension drawing on the Waveshare wiki): 18.00 x 23.50 mm, USB-C on the
+# north short edge, castellated pins at 2.54 mm. Long edges: 9 pins, first 1.59 mm from the USB
+# edge. South edge: 5 pins, outer ones 3.92 mm from the sides. Numbered as Waveshare does:
+# 1-9 = GP0-GP8 down the east edge, 10-14 = GP9-GP13 east->west along the south edge,
+# 15-23 = GP14, GP15, GP26, GP27, GP28, GP29, 3V3, GND, 5V up the west edge.
+MOD_W, MOD_H = 18.0, 23.5
+
+
+def module_footprint():
+    name = "RP2040-Zero"
+    hw, hh = MOD_W / 2, MOD_H / 2
+    out = [
+        f'(footprint "{name}"',
+        "\t(version 20240108)",
+        '\t(generator "he-keyboard-gen")',
+        '\t(generator_version "1.0")',
+        '\t(layer "F.Cu")',
+        '\t(descr "Waveshare RP2040-Zero, castellated, soldered flat on the top side. USB-C on the north edge. '
+        'Bottom-side test pads (GP17-GP25) are not broken out: keep exposed copper out from under the module.")',
+        '\t(tags "RP2040 Zero Waveshare castellated module")',
+        f'\t(property "Reference" "U1" (at 0 {f(-hh - 1.5)} 0) (layer "F.SilkS") (uuid "{uid(name, "ref")}") {text_effects()})',
+        f'\t(property "Value" "{name}" (at 0 0 0) (layer "F.Fab") (uuid "{uid(name, "val")}") {text_effects()})',
+        f'\t(property "Footprint" "" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "{uid(name, "fp")}") {text_effects()})',
+        f'\t(property "Datasheet" "https://www.waveshare.com/wiki/RP2040-Zero" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "{uid(name, "ds")}") {text_effects()})',
+        f'\t(property "Description" "" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "{uid(name, "desc")}") {text_effects()})',
+        "\t(attr smd)",
+        rect(name, "F.Fab", -hw, -hh, hw, hh, 0.1),
+        rect(name, "F.CrtYd", -hw - 1.25, -hh - 0.25, hw + 1.25, hh + 1.25, 0.05),
+        f'\t(fp_text user "USB-C" (at 0 {f(-hh + 2.5)} 0) (layer "F.Fab") (uuid "{uid(name, "usb")}") {text_effects(1.0, 0.15)})',
+        line(name, "F.SilkS", -hw - 1.2, -hh, -hw - 1.2, -hh + 0.8, 0.12),  # pin-23 corner mark
+    ]
+    pads = []
+    ys = [-hh + 1.59 + 2.54 * k for k in range(9)]
+    for k, y in enumerate(ys):
+        pads.append((str(1 + k), hw, y, (2.0, 1.2)))            # east edge, GP0-GP8 north->south
+        pads.append((str(23 - k), -hw, y, (2.0, 1.2)))          # west edge, 5V..GP14 north->south
+    for k in range(5):
+        pads.append((str(10 + k), hw - 3.92 - 2.54 * k, hh, (1.2, 2.0)))  # south edge, GP9-GP13 east->west
+    for num, x, y, (w, h) in pads:
+        out.append(f'\t(pad "{num}" smd roundrect (at {f(x)} {f(y)}) (size {f(w)} {f(h)}) '
+                   f'(layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.2) (uuid "{uid(name, "pad", num)}"))')
+    out.append(")")
+    return name, "\n".join(out) + "\n"
+
+
 def main():
     for name, sy, _ in VARIANTS:
         gap = boss_clearance(sy)
@@ -138,6 +183,11 @@ def main():
         path = OUT_DIR / f"{name}.kicad_mod"
         path.write_text(footprint(name, sy, note), newline="\n")
         print(f"wrote {path.relative_to(OUT_DIR.parent.parent)}  (pad-to-hole {boss_clearance(sy):.2f} mm)")
+
+    name, text = module_footprint()
+    path = OUT_DIR / f"{name}.kicad_mod"
+    path.write_text(text, newline="\n")
+    print(f"wrote {path.relative_to(OUT_DIR.parent.parent)}")
 
 
 if __name__ == "__main__":
