@@ -38,7 +38,7 @@ KiCad 3D renders of the routed board. The RP2040-Zero and TRRS jack show as bare
 | `pcb/left-half/` | The left-half KiCad project |
 | `pcb/tools/` | Scripts that generate the footprints, schematic, placement and routing |
 
-## Hardware at a glance
+## Hardware
 
 - **Switches:** Gateron LP Magnetic Jade, 19.05 mm pitch
 - **Sensors:** DRV5055A3 (SOT-23) on the bottom, 4.30 mm south of each switch centre
@@ -47,8 +47,7 @@ KiCad 3D renders of the routed board. The RP2040-Zero and TRRS jack show as bare
 - **Split link:** TRRS (PJ320D), single-wire serial on GP14
 - **PCB:** 2 layers, 1.6 mm, all SMD parts on the bottom side
 
-Use brass standoffs and non-magnetic screws, and keep magnets out of the case: anything
-magnetic near the sensors shifts their readings.
+Use brass standoffs and non-magnetic screws to avoid interference with sensors.
 
 ## Tools
 
