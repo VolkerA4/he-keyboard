@@ -11,7 +11,7 @@ placement.
                                    │ COM outputs        ▲ S0–S2 shared
                                    ▼                    │
                          RP2040-Zero  GP26–GP29 (ADC)   GP6, GP7, GP8
-                                   │ GP14 serial ── TRRS (PJ-320A) ── right half
+                                   │ GP14 serial ── TRRS (PJ320D) ── right half
                                    │ GP15 handedness strap
                                    └ USB-C (on module) ── PC
 ```
@@ -124,7 +124,7 @@ Known gaps in the draft:
 - **Not routed.** The 26 sensor lines, select lines and power still need routing.
 - **Outline is a convex hull** around the parts, with an empty triangle bottom-left. Replace it with a proper outline (Ergogen, or traced from the Voyager bottom plate).
 - **USB-C isn't at the board edge**: move the module so the connector sits flush with or past the edge.
-- **TRRS jack orientation** isn't checked: the plug opening must face the board edge. The draft uses the SMD PJ320D footprint, while the BOM lists the through-hole PJ-320A, so pick one.
+- **TRRS jack orientation** isn't checked: the plug opening must face the board edge. The jack is the SMD PJ320D (decided), so it's hand-soldered on the top side.
 - **No mounting holes** yet (M2, brass standoffs, clear of sensors).
 - **Ring/index stagger** uses the QMK values; adjust after the paper mock-up.
 - **Under the module**: the RP2040-Zero has exposed test pads on its underside. Keep the carrier's top layer under it to solder mask only (no exposed copper or vias).
