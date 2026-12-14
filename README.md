@@ -1,0 +1,58 @@
+# HE split keyboard
+
+A DIY wired split keyboard with Hall-effect sensing, built around Gateron Low Profile
+Magnetic Jade switches (KS-33C) and a Voyager-style layout: 26 keys per half (6 × 4 plus
+2 thumb keys). Each key has a DRV5055 Hall sensor on the underside of the PCB, read through
+analog multiplexers by an RP2040-Zero. The firmware will be a port of the Boardloaf-HE /
+TrueStrike42 QMK fork.
+
+## Status
+
+| Part | State |
+|---|---|
+| Sensor test rig (Part A) | Firmware, logger and jig written; waiting on parts |
+| Sensor test strip PCB | Routed, DRC clean, fab zip ready; not ordered yet |
+| Left-half PCB | Schematic, placement, outline and routing done (ERC/DRC clean), fab zip ready; held until the test strip confirms the sensor offset |
+| Firmware | Not started (gate 2 in the plan) |
+| Right half, plate, case | Not started |
+
+## Repo layout
+
+| Path | What's there |
+|---|---|
+| [`part-a/`](part-a/README.md) | Sensor test rig: Pico MicroPython firmware, PC sweep logger, drill template and depth gauges |
+| [`left-half/BOM.md`](left-half/BOM.md) | Parts list and ordering plan for the left half |
+| [`pcb/README.md`](pcb/README.md) | KiCad libraries, the key footprint and the test-strip walkthrough |
+| [`pcb/PLAN-left-half.md`](pcb/PLAN-left-half.md) | Left-half design: architecture, pin map, key geometry, routing notes, gates before ordering |
+| `pcb/lib/` | Custom footprints (switch + sensor, RP2040-Zero) and symbols |
+| `pcb/test-strip/` | 3-key board testing sensor offsets of 4.1, 4.3 and 4.8 mm |
+| `pcb/left-half/` | The left-half KiCad project |
+| `pcb/tools/` | Scripts that generate the footprints, schematic, placement and routing |
+
+## Hardware at a glance
+
+- **Switches:** Gateron LP Magnetic Jade, 19.05 mm pitch
+- **Sensors:** DRV5055A3 (SOT-23) on the bottom, 4.30 mm south of each switch centre
+- **MCU:** Waveshare RP2040-Zero (USB-C on the module)
+- **Muxes:** 4 × 74HC4051 into GP26–GP29
+- **Split link:** TRRS (PJ320D), single-wire serial on GP14
+- **PCB:** 2 layers, 1.6 mm, all SMD parts on the bottom side
+
+Use brass standoffs and non-magnetic screws, and keep magnets out of the case: anything
+magnetic near the sensors shifts their readings.
+
+## Tools
+
+- KiCad 10 (the scripts in `pcb/tools/` run with KiCad's bundled Python; see the plan for
+  the exact commands)
+- Freerouting CLI for autorouting
+- Python 3 with pyserial and matplotlib for the sweep logger
+- MicroPython on a Raspberry Pi Pico for the test rig
+- OpenSCAD for the depth gauges
+
+Fab outputs (`fab/` folders) are generated locally and not committed.
+
+## Credits
+
+The key layout follows the ZSA Voyager. This is an independent project, not affiliated
+with ZSA.
