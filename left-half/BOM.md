@@ -15,7 +15,7 @@ Prices are rough estimates; check them, and stock, when ordering. LCSC stock was
 
 | Item | Qty | Notes |
 |---|---|---|
-| Gateron LP Magnetic Jade switches | 52 of its ~64 | 26 per half. Confirm they're the Magnetic Jade LP (KS-33C) before relying on them; the footprint and the 4.3 mm sensor offset assume it |
+| Gateron LP Magnetic Jade switches | 52 of its ~64 | 26 per half. Confirmed the same KS-33C the footprint and the 4.3 mm sensor offset are designed for |
 | Keycaps, 18.3 mm | 52, including two 1.5u | K26 (lower thumb) takes a 1.5u cap on each half. Gaps checked: at least 0.75 mm between any two caps |
 
 The NuPhy won't work once its switches are out.

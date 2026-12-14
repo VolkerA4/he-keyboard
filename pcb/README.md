@@ -22,7 +22,7 @@ on the bottom, at a fixed offset. You place keys, never separate sensors.
 | Pads | 1 VCC, 2 OUT, 3 GND (DRV5055 pinout) | |
 | North | LED-window side (arrow on F.Fab) | |
 
-Second source: on a NuPhy Air60 HE PCB (also low-profile Gateron magnetic switches,
+Second source: on a NuPhy Air60 HE PCB (the same Gateron LP Magnetic Jade switches,
 SOT-23 sensors on the bottom), calipers read 1.61 mm from the edge of a 5.2 mm centre hole
 to the middle of the sensor, so the sensor centre is about 2.6 + 1.61 = 4.21 mm out,
 directly south. That's within hand-measuring error of 4.30, so **4.30 mm is settled**; the
