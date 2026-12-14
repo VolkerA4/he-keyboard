@@ -11,9 +11,11 @@ TrueStrike42 QMK fork.
 | Top (switch side) | Bottom (sensors, muxes) |
 |---|---|
 | ![Left-half PCB, top](docs/images/left-half-top.png) | ![Left-half PCB, bottom](docs/images/left-half-bottom.png) |
+| ![Left-half PCB, top, with ground pour](docs/images/left-half-top-pour.png) | ![Left-half PCB, bottom, with ground pour](docs/images/left-half-bottom-pour.png) |
 
-KiCad 3D renders of the routed board. The RP2040-Zero and TRRS jack show as bare pads
-(no 3D models). The right half will be a mirrored copy and isn't laid out yet.
+Copper layers in KiCad's colours: red is the top layer (F.Cu), blue the bottom (B.Cu). The
+bottom views are mirrored, as seen from below. The first row hides the ground pours so the
+traces show; the second shows the board as it will be made, with GND poured on both layers. The right half will be a mirrored copy and isn't laid out yet.
 
 ## Status
 
