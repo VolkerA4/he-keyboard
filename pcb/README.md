@@ -39,6 +39,9 @@ goes straight to the Pico rig from Part A. It's a minimal KiCad project that tea
 whole flow (schematic → layout → fab files), costs a few dollars at JLCPCB, and
 **replaces the perfboard jig**, since it puts the sensors exactly where a real PCB would.
 
+**Status:** schematic and layout are done (ERC and DRC clean, schematic parity clean) on a
+69.5 × 26.5 mm board. Steps 1–3 describe what's there, for reviewing or modifying it.
+
 ### 1. Create the project
 
 1. Install KiCad (9 or newer) from kicad.org.

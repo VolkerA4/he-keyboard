@@ -19,7 +19,7 @@
 	(fp_rect (start -0.65 3.35) (end 0.65 6.25) (stroke (width 0.1) (type solid)) (fill none) (layer "B.Fab") (uuid "f9fd586f-2292-5b6c-8aa8-17948c825033"))
 	(fp_rect (start -1.925 3.3) (end 1.925 6.3) (stroke (width 0.05) (type solid)) (fill none) (layer "B.CrtYd") (uuid "a4029f50-ec6e-5105-a52a-9cffb0c679fd"))
 	(fp_line (start 1.825 3.55) (end 1.825 4.15) (stroke (width 0.12) (type solid)) (layer "B.SilkS") (uuid "03b690fa-c98d-5f8e-97c2-89f0ab3d79b3"))
-	(fp_text user "HE" (at 0 6.9 0) (layer "B.SilkS") (uuid "4805355d-0117-536e-9e16-485c1ed9863a") (effects (font (size 0.6 0.6) (thickness 0.1)) (justify mirror)))
+	(fp_text user "HE" (at 0 6.9 0) (layer "B.SilkS") (uuid "4805355d-0117-536e-9e16-485c1ed9863a") (effects (font (size 0.8 0.8) (thickness 0.12)) (justify mirror)))
 	(pad "" np_thru_hole circle (at -5.075 0) (size 1.7 1.7) (drill 1.7) (layers "*.Cu" "*.Mask") (uuid "40b24f58-c127-5f8e-b374-07d2e3202a9c"))
 	(pad "" np_thru_hole circle (at 5.075 0) (size 1.7 1.7) (drill 1.7) (layers "*.Cu" "*.Mask") (uuid "587f1ce5-edc5-52b0-bc32-a8c1522a2b7c"))
 	(pad "" np_thru_hole circle (at 0 0) (size 5.2 5.2) (drill 5.2) (layers "*.Cu" "*.Mask") (uuid "8e2d0a0e-846a-59ab-ad83-dc7bb108857c"))

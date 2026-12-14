@@ -1,0 +1,1098 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid 23a3f0a5-4a15-407c-9dc9-77905416e3ec)
+	(paper "A4")
+	(title_block (title "HE test strip") (comment 1 "3 keys: sensor 4.1 / 4.3 / 4.8 mm south of switch centre"))
+	(lib_symbols
+		(symbol "he-keyboard:HE_Key"
+				(pin_names (offset 0.254))
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(property "Reference" "K"
+					(at 0 8.89 0)
+					(effects (font (size 1.27 1.27)))
+				)
+				(property "Value" "HE_Key"
+					(at 0 -8.89 0)
+					(effects (font (size 1.27 1.27)))
+				)
+				(property "Footprint" "he-keyboard:Gateron_KS-33C_HE"
+					(at 0 0 0)
+					(effects (font (size 1.27 1.27)) (hide yes))
+				)
+				(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5055.pdf"
+					(at 0 0 0)
+					(effects (font (size 1.27 1.27)) (hide yes))
+				)
+				(property "Description" "One key: Gateron LP Magnetic Jade (KS-33C) switch position with a DRV5055 linear Hall sensor (SOT-23) on the PCB underside"
+					(at 0 0 0)
+					(effects (font (size 1.27 1.27)) (hide yes))
+				)
+				(property "MPN" "DRV5055A3QDBZR"
+					(at 0 0 0)
+					(effects (font (size 1.27 1.27)) (hide yes))
+				)
+				(property "ki_keywords" "keyboard hall effect magnetic switch DRV5055"
+					(at 0 0 0)
+					(effects (font (size 1.27 1.27)) (hide yes))
+				)
+				(symbol "HE_Key_0_1"
+					(rectangle
+						(start -5.08 5.08)
+						(end 5.08 -5.08)
+						(stroke (width 0.254) (type default))
+						(fill (type background))
+					)
+				)
+				(symbol "HE_Key_1_1"
+					(pin power_in line
+						(at 0 7.62 270)
+						(length 2.54)
+						(name "VCC" (effects (font (size 1.27 1.27))))
+						(number "1" (effects (font (size 1.27 1.27))))
+					)
+					(pin output line
+						(at 7.62 0 180)
+						(length 2.54)
+						(name "OUT" (effects (font (size 1.27 1.27))))
+						(number "2" (effects (font (size 1.27 1.27))))
+					)
+					(pin power_in line
+						(at 0 -7.62 90)
+						(length 2.54)
+						(name "GND" (effects (font (size 1.27 1.27))))
+						(number "3" (effects (font (size 1.27 1.27))))
+					)
+				)
+			)
+		(symbol "Device:C"
+				(pin_numbers
+					(hide yes)
+				)
+				(pin_names
+					(offset 0.254)
+				)
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(in_pos_files yes)
+				(duplicate_pin_numbers_are_jumpers no)
+				(property "Reference" "C"
+					(at 0.635 2.54 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(justify left)
+					)
+				)
+				(property "Value" "C"
+					(at 0.635 -2.54 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+						(justify left)
+					)
+				)
+				(property "Footprint" ""
+					(at 0.9652 -3.81 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Datasheet" ""
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Description" "Unpolarized capacitor"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "ki_keywords" "cap capacitor"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "ki_fp_filters" "C_*"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(symbol "C_0_1"
+					(polyline
+						(pts
+							(xy -2.032 0.762) (xy 2.032 0.762)
+						)
+						(stroke
+							(width 0.508)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+					(polyline
+						(pts
+							(xy -2.032 -0.762) (xy 2.032 -0.762)
+						)
+						(stroke
+							(width 0.508)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+				)
+				(symbol "C_1_1"
+					(pin passive line
+						(at 0 3.81 270)
+						(length 2.794)
+						(name ""
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin passive line
+						(at 0 -3.81 90)
+						(length 2.794)
+						(name ""
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "2"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+				)
+				(embedded_fonts no)
+			)
+		(symbol "Connector_Generic:Conn_01x05"
+				(pin_names
+					(offset 1.016)
+					(hide yes)
+				)
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(in_pos_files yes)
+				(duplicate_pin_numbers_are_jumpers no)
+				(property "Reference" "J"
+					(at 0 7.62 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Value" "Conn_01x05"
+					(at 0 -7.62 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Footprint" ""
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Datasheet" ""
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Description" "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "ki_keywords" "connector"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "ki_fp_filters" "Connector*:*_1x??_*"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(symbol "Conn_01x05_1_1"
+					(rectangle
+						(start -1.27 6.35)
+						(end 1.27 -6.35)
+						(stroke
+							(width 0.254)
+							(type default)
+						)
+						(fill
+							(type background)
+						)
+					)
+					(rectangle
+						(start -1.27 5.207)
+						(end 0 4.953)
+						(stroke
+							(width 0.1524)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+					(rectangle
+						(start -1.27 2.667)
+						(end 0 2.413)
+						(stroke
+							(width 0.1524)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+					(rectangle
+						(start -1.27 0.127)
+						(end 0 -0.127)
+						(stroke
+							(width 0.1524)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+					(rectangle
+						(start -1.27 -2.413)
+						(end 0 -2.667)
+						(stroke
+							(width 0.1524)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+					(rectangle
+						(start -1.27 -4.953)
+						(end 0 -5.207)
+						(stroke
+							(width 0.1524)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+					(pin passive line
+						(at -5.08 5.08 0)
+						(length 3.81)
+						(name "Pin_1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin passive line
+						(at -5.08 2.54 0)
+						(length 3.81)
+						(name "Pin_2"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "2"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin passive line
+						(at -5.08 0 0)
+						(length 3.81)
+						(name "Pin_3"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "3"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin passive line
+						(at -5.08 -2.54 0)
+						(length 3.81)
+						(name "Pin_4"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "4"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin passive line
+						(at -5.08 -5.08 0)
+						(length 3.81)
+						(name "Pin_5"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "5"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+				)
+				(embedded_fonts no)
+			)
+		(symbol "power:+3V3"
+				(power global)
+				(pin_numbers
+					(hide yes)
+				)
+				(pin_names
+					(offset 0)
+					(hide yes)
+				)
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(in_pos_files yes)
+				(duplicate_pin_numbers_are_jumpers no)
+				(property "Reference" "#PWR"
+					(at 0 -3.81 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Value" "+3V3"
+					(at 0 3.556 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Footprint" ""
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Datasheet" ""
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Description" "Power symbol creates a global label with name \"+3V3\""
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "ki_keywords" "global power"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(symbol "+3V3_0_1"
+					(polyline
+						(pts
+							(xy -0.762 1.27) (xy 0 2.54)
+						)
+						(stroke
+							(width 0)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+					(polyline
+						(pts
+							(xy 0 2.54) (xy 0.762 1.27)
+						)
+						(stroke
+							(width 0)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+					(polyline
+						(pts
+							(xy 0 0) (xy 0 2.54)
+						)
+						(stroke
+							(width 0)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+				)
+				(symbol "+3V3_1_1"
+					(pin power_in line
+						(at 0 0 90)
+						(length 0)
+						(name ""
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+				)
+				(embedded_fonts no)
+			)
+		(symbol "power:GND"
+				(power global)
+				(pin_numbers
+					(hide yes)
+				)
+				(pin_names
+					(offset 0)
+					(hide yes)
+				)
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(in_pos_files yes)
+				(duplicate_pin_numbers_are_jumpers no)
+				(property "Reference" "#PWR"
+					(at 0 -6.35 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Value" "GND"
+					(at 0 -3.81 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Footprint" ""
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Datasheet" ""
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "ki_keywords" "global power"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(symbol "GND_0_1"
+					(polyline
+						(pts
+							(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+						)
+						(stroke
+							(width 0)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+				)
+				(symbol "GND_1_1"
+					(pin power_in line
+						(at 0 0 270)
+						(length 0)
+						(name ""
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+				)
+				(embedded_fonts no)
+			)
+		(symbol "power:PWR_FLAG"
+				(power global)
+				(pin_numbers
+					(hide yes)
+				)
+				(pin_names
+					(offset 0)
+					(hide yes)
+				)
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(in_pos_files yes)
+				(duplicate_pin_numbers_are_jumpers no)
+				(property "Reference" "#FLG"
+					(at 0 1.905 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Value" "PWR_FLAG"
+					(at 0 3.81 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Footprint" ""
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Datasheet" ""
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Description" "Special symbol for telling ERC where power comes from"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "ki_keywords" "flag power"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(symbol "PWR_FLAG_0_0"
+					(pin power_out line
+						(at 0 0 90)
+						(length 0)
+						(name ""
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+				)
+				(symbol "PWR_FLAG_0_1"
+					(polyline
+						(pts
+							(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+						)
+						(stroke
+							(width 0)
+							(type default)
+						)
+						(fill
+							(type none)
+						)
+					)
+				)
+				(embedded_fonts no)
+			)
+	)
+	(symbol (lib_id "he-keyboard:HE_Key") (at 63.5 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 31195207-f8ff-544e-9054-1e1f04809b35)
+		(property "Reference" "K1" (at 69.85 69.85 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "S4.1" (at 69.85 82.55 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "he-keyboard:Gateron_KS-33C_HE_S4.1" (at 63.5 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5055.pdf" (at 63.5 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Gateron LP Magnetic Jade key with DRV5055 Hall sensor" (at 63.5 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "DRV5055A3QDBZR" (at 63.5 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid f3c28d70-70a7-5155-bd96-5a972debc963))
+		(pin "2" (uuid c6f67144-726f-59d5-8381-ba34bb920877))
+		(pin "3" (uuid 70b5e964-40e6-571d-91ed-b9114c8d230f))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "K1") (unit 1))))
+	)
+	(wire (pts (xy 63.5 68.58) (xy 63.5 63.5)) (stroke (width 0) (type default)) (uuid 3c91a836-de01-5f48-a16d-66fc53a67083))
+	(symbol (lib_id "power:+3V3") (at 63.5 63.5 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 653078aa-aa74-5c46-aa9d-ef9912810de0)
+		(property "Reference" "#PWR001" (at 63.5 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 63.5 59.944 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 63.5 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 63.5 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 63.5 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid 2cf15161-03f6-5209-b18b-955a860733d4))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#PWR001") (unit 1))))
+	)
+	(wire (pts (xy 63.5 83.82) (xy 63.5 88.9)) (stroke (width 0) (type default)) (uuid d13e3eeb-3e28-5cb1-a573-cb8b7a8b9c61))
+	(symbol (lib_id "power:GND") (at 63.5 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 73374e64-5eb2-5185-abf6-a349ecd6b8a1)
+		(property "Reference" "#PWR002" (at 63.5 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 63.5 92.71 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 63.5 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 63.5 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 63.5 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid 587c1af0-61cd-5cc9-9229-2798c6e317ad))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#PWR002") (unit 1))))
+	)
+	(wire (pts (xy 71.12 76.2) (xy 76.2 76.2)) (stroke (width 0) (type default)) (uuid 8ca74c75-89ab-518f-981c-f5c6bbcc87d1))
+	(label "OUT1" (at 76.2 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid d602cdd3-ca33-53cb-a743-d88279e1dbf0))
+	(symbol (lib_id "Device:C") (at 48.26 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid d2e62681-5c22-5595-a8c8-328e90ba89f5)
+		(property "Reference" "C1" (at 52.07 74.93 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100nF" (at 52.07 77.47 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 48.26 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 48.26 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Unpolarized capacitor" (at 48.26 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid d3bc03e9-b14f-5b35-8051-1b57f8b0a669))
+		(pin "2" (uuid 4cfe0b21-48d3-5c29-b606-5404f3e22634))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "C1") (unit 1))))
+	)
+	(wire (pts (xy 48.26 72.39) (xy 48.26 66.04)) (stroke (width 0) (type default)) (uuid 59ec2b69-d38c-5bdd-bbbd-af9782aa2852))
+	(symbol (lib_id "power:+3V3") (at 48.26 66.04 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 46fbe2bb-21a4-5e89-92fa-9861d11be960)
+		(property "Reference" "#PWR003" (at 48.26 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 48.26 62.484 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 48.26 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 48.26 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 48.26 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid fdc45368-f084-502a-87b4-02c10b90e997))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#PWR003") (unit 1))))
+	)
+	(wire (pts (xy 48.26 80.01) (xy 48.26 86.36)) (stroke (width 0) (type default)) (uuid 82d0c80d-6166-5cdb-ab38-935c0c205574))
+	(symbol (lib_id "power:GND") (at 48.26 86.36 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid aaaa87ad-f1ac-5397-82c3-7d0ea814bfa7)
+		(property "Reference" "#PWR004" (at 48.26 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 48.26 90.17 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 48.26 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 48.26 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 48.26 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid 022a3783-6a87-5ca4-b61f-3bb65ddecf05))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#PWR004") (unit 1))))
+	)
+	(symbol (lib_id "he-keyboard:HE_Key") (at 101.6 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid e4bc6ed0-eeb6-599a-8c8a-7d0e2548a913)
+		(property "Reference" "K2" (at 107.95 69.85 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "S4.3" (at 107.95 82.55 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "he-keyboard:Gateron_KS-33C_HE" (at 101.6 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5055.pdf" (at 101.6 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Gateron LP Magnetic Jade key with DRV5055 Hall sensor" (at 101.6 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "DRV5055A3QDBZR" (at 101.6 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid 988aa445-32d4-508d-8b7c-ea707e346d1d))
+		(pin "2" (uuid 0775fadf-9319-5b7e-8cf9-bf500fbe24c8))
+		(pin "3" (uuid d40a0397-b687-526a-b97c-1a50a7b87564))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "K2") (unit 1))))
+	)
+	(wire (pts (xy 101.6 68.58) (xy 101.6 63.5)) (stroke (width 0) (type default)) (uuid 72e3fbc0-940b-5ad7-899d-dbf0a17c0927))
+	(symbol (lib_id "power:+3V3") (at 101.6 63.5 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 860b284f-4d71-505e-9915-98fc064e97a0)
+		(property "Reference" "#PWR005" (at 101.6 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 101.6 59.944 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 101.6 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 101.6 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 101.6 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid 69ee4373-53b8-51af-a647-67d7dcc2c93a))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#PWR005") (unit 1))))
+	)
+	(wire (pts (xy 101.6 83.82) (xy 101.6 88.9)) (stroke (width 0) (type default)) (uuid be56e776-a385-5ba8-bfe2-1ee495a5d413))
+	(symbol (lib_id "power:GND") (at 101.6 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 4eec9294-911f-5c0a-aa7a-353b1024498d)
+		(property "Reference" "#PWR006" (at 101.6 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 101.6 92.71 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 101.6 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 101.6 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 101.6 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid 08576c05-7948-5d5d-9f9d-74303da556da))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#PWR006") (unit 1))))
+	)
+	(wire (pts (xy 109.22 76.2) (xy 114.3 76.2)) (stroke (width 0) (type default)) (uuid cb9f5489-f5f9-506d-8ea0-d23e0e60a063))
+	(label "OUT2" (at 114.3 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid 148095e6-4350-5afb-b97e-904e5a56a66e))
+	(symbol (lib_id "Device:C") (at 86.36 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid a12d4da6-4df6-54ea-958a-543a7c279139)
+		(property "Reference" "C2" (at 90.17 74.93 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100nF" (at 90.17 77.47 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 86.36 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 86.36 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Unpolarized capacitor" (at 86.36 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid 91b71d6d-a796-50da-9a1a-8293d97ee54b))
+		(pin "2" (uuid 8a102d69-86f5-503d-a5fe-d017bbf777ed))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "C2") (unit 1))))
+	)
+	(wire (pts (xy 86.36 72.39) (xy 86.36 66.04)) (stroke (width 0) (type default)) (uuid 58290cc9-b70f-570d-8c16-77692233eda9))
+	(symbol (lib_id "power:+3V3") (at 86.36 66.04 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 53ceccd3-467d-506a-bb18-8545346973aa)
+		(property "Reference" "#PWR007" (at 86.36 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 86.36 62.484 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 86.36 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 86.36 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 86.36 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid 7cde9cc1-c3c2-50d4-b3f4-b5ce7d115e0b))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#PWR007") (unit 1))))
+	)
+	(wire (pts (xy 86.36 80.01) (xy 86.36 86.36)) (stroke (width 0) (type default)) (uuid 08dfba79-0736-5a53-a53d-ea30df93b2c8))
+	(symbol (lib_id "power:GND") (at 86.36 86.36 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 08227ac6-c047-580f-a770-2d46764f15f2)
+		(property "Reference" "#PWR008" (at 86.36 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 86.36 90.17 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 86.36 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 86.36 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 86.36 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid b0e64b77-10b0-55e5-b844-cc8e769b1110))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#PWR008") (unit 1))))
+	)
+	(symbol (lib_id "he-keyboard:HE_Key") (at 139.7 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid d4eae1f0-1895-562f-acbf-49d827819a72)
+		(property "Reference" "K3" (at 146.05 69.85 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "S4.8" (at 146.05 82.55 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "he-keyboard:Gateron_KS-33C_HE_S4.8" (at 139.7 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5055.pdf" (at 139.7 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Gateron LP Magnetic Jade key with DRV5055 Hall sensor" (at 139.7 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "DRV5055A3QDBZR" (at 139.7 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid 92767220-730c-54ba-950e-0bbdd002e0f4))
+		(pin "2" (uuid 9cf9b399-0b9d-5cb3-92c2-475f746869a4))
+		(pin "3" (uuid 58b3ff37-8974-5ee4-97e8-e50448cee5e9))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "K3") (unit 1))))
+	)
+	(wire (pts (xy 139.7 68.58) (xy 139.7 63.5)) (stroke (width 0) (type default)) (uuid 66fae323-0279-519b-8a5e-26f3534a396d))
+	(symbol (lib_id "power:+3V3") (at 139.7 63.5 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 068dd13f-cffb-52da-81cb-18394967fa71)
+		(property "Reference" "#PWR009" (at 139.7 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 139.7 59.944 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 139.7 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 139.7 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 139.7 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid 6394b061-ccfa-5d5a-8c11-6dc95bf227b8))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#PWR009") (unit 1))))
+	)
+	(wire (pts (xy 139.7 83.82) (xy 139.7 88.9)) (stroke (width 0) (type default)) (uuid c9a5024c-edc9-53ee-90c8-ab054810d09d))
+	(symbol (lib_id "power:GND") (at 139.7 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid c255ca40-f830-5c19-9ae9-2fda8cf279f4)
+		(property "Reference" "#PWR010" (at 139.7 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 139.7 92.71 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 139.7 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 139.7 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 139.7 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid a570ec92-9c42-545e-8f60-10e74ba9adb1))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#PWR010") (unit 1))))
+	)
+	(wire (pts (xy 147.32 76.2) (xy 152.4 76.2)) (stroke (width 0) (type default)) (uuid 6c8de810-13f6-5dd9-8fc7-6305b30abec0))
+	(label "OUT3" (at 152.4 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid aeb008ec-88fc-5a5b-980d-c542e881db7b))
+	(symbol (lib_id "Device:C") (at 124.46 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid cf696ead-cfc4-5405-87a8-a26e4590f51e)
+		(property "Reference" "C3" (at 128.27 74.93 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100nF" (at 128.27 77.47 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 124.46 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 124.46 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Unpolarized capacitor" (at 124.46 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid d4cc81f3-27ee-58b1-bfb3-a6193fe7959c))
+		(pin "2" (uuid 02c77f1f-b5b7-55cc-bca7-f227a8112dda))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "C3") (unit 1))))
+	)
+	(wire (pts (xy 124.46 72.39) (xy 124.46 66.04)) (stroke (width 0) (type default)) (uuid 0ebfe198-f91c-5ead-9d84-d7a4e3a16042))
+	(symbol (lib_id "power:+3V3") (at 124.46 66.04 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid f77ff56b-7ba0-5953-9ceb-c9550eac152e)
+		(property "Reference" "#PWR011" (at 124.46 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 124.46 62.484 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 124.46 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 124.46 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 124.46 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid 4469254c-8228-50a6-b056-b6478f244599))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#PWR011") (unit 1))))
+	)
+	(wire (pts (xy 124.46 80.01) (xy 124.46 86.36)) (stroke (width 0) (type default)) (uuid 14188672-0a5e-57f5-9ea8-48ce93cb90b2))
+	(symbol (lib_id "power:GND") (at 124.46 86.36 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid e3d02d45-e982-59c1-add5-7d114f5cfe03)
+		(property "Reference" "#PWR012" (at 124.46 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 124.46 90.17 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 124.46 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 124.46 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 124.46 86.36 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid 8425fa04-79f2-5e4a-a4fe-00ef94b7e6d2))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#PWR012") (unit 1))))
+	)
+	(symbol (lib_id "Connector_Generic:Conn_01x05") (at 215.9 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 5662487f-6ab3-580e-92f2-c48deb00f104)
+		(property "Reference" "J1" (at 215.9 68.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "Pico" (at 215.9 83.82 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical" (at 215.9 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 215.9 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Pin 1 3V3, 2 GND, 3-5 OUT1-3 (to Pico GP26-28)" (at 215.9 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid dcc84cad-b6dd-5116-8735-ea45261b4e97))
+		(pin "2" (uuid e683dc36-e11a-5800-ac8e-b06e2ee9b7cd))
+		(pin "3" (uuid d87ecc85-7515-5a7e-8db9-16339aa8afd4))
+		(pin "4" (uuid a4df2aaa-a7d9-5e32-93b7-0e8a8793cca8))
+		(pin "5" (uuid 89285f50-d14f-52a0-82d3-b6acfb14bb44))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "J1") (unit 1))))
+	)
+	(wire (pts (xy 210.82 71.12) (xy 200.66 71.12)) (stroke (width 0) (type default)) (uuid 3a52fff6-701e-51ee-a1d1-c5772e4644ca))
+	(wire (pts (xy 200.66 71.12) (xy 200.66 66.04)) (stroke (width 0) (type default)) (uuid 55043373-7e62-5785-b9ca-2198fb8fac24))
+	(symbol (lib_id "power:+3V3") (at 200.66 66.04 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 9f4980a5-8a76-5cf5-b72c-3707a69513c8)
+		(property "Reference" "#PWR013" (at 200.66 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+3V3" (at 200.66 62.484 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 200.66 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 200.66 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 200.66 66.04 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid 691cce00-f724-56da-82b3-720cfc4d4b9c))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#PWR013") (unit 1))))
+	)
+	(wire (pts (xy 200.66 71.12) (xy 193.04 71.12)) (stroke (width 0) (type default)) (uuid e5bf6e9f-7d77-5a1e-9095-7be831b5e2c6))
+	(symbol (lib_id "power:PWR_FLAG") (at 193.04 71.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid ea07a9bd-25c2-53f8-b6ec-510e65ef4061)
+		(property "Reference" "#FLG01" (at 193.04 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "PWR_FLAG" (at 193.04 67.31 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 193.04 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 193.04 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 193.04 71.12 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid e44e7604-78ac-5e7f-a05d-3239814747f7))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#FLG01") (unit 1))))
+	)
+	(junction (at 200.66 71.12) (diameter 0) (color 0 0 0 0) (uuid ac2456b6-5846-5908-a646-6ac899aa9c7e))
+	(wire (pts (xy 210.82 73.66) (xy 190.5 73.66)) (stroke (width 0) (type default)) (uuid e2f2ce49-b1d9-525a-a8da-1438e1ba58e4))
+	(wire (pts (xy 190.5 73.66) (xy 190.5 88.9)) (stroke (width 0) (type default)) (uuid e2a5f7be-83e4-5c7e-971a-f0fe79ed9140))
+	(symbol (lib_id "power:GND") (at 190.5 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 408472d0-62a4-55ed-9d7b-1d32ead2fea8)
+		(property "Reference" "#PWR014" (at 190.5 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 190.5 92.71 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 190.5 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 190.5 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 190.5 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid c9702a6c-6d61-500c-8d8c-ad31fdde4438))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#PWR014") (unit 1))))
+	)
+	(wire (pts (xy 190.5 88.9) (xy 182.88 88.9)) (stroke (width 0) (type default)) (uuid 69388dd5-8154-5232-9c3f-4bfd5eeb3859))
+	(symbol (lib_id "power:PWR_FLAG") (at 182.88 88.9 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 109857a9-c3b5-5757-b826-a3414bfff4df)
+		(property "Reference" "#FLG02" (at 182.88 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "PWR_FLAG" (at 182.88 85.09 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 182.88 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 182.88 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 182.88 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid 23e69b45-1bdf-5c58-b05e-52ebbf41961d))
+		(instances (project "test-strip" (path "/23a3f0a5-4a15-407c-9dc9-77905416e3ec" (reference "#FLG02") (unit 1))))
+	)
+	(junction (at 190.5 88.9) (diameter 0) (color 0 0 0 0) (uuid 6f435a06-34db-5b80-839d-4a885efe7fae))
+	(wire (pts (xy 210.82 76.2) (xy 205.74 76.2)) (stroke (width 0) (type default)) (uuid 433d5116-a7a9-5685-8562-01ace5cf08a6))
+	(label "OUT1" (at 205.74 76.2 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid d602cdd3-ca33-53cb-a743-d88279e1dbf0))
+	(wire (pts (xy 210.82 78.74) (xy 205.74 78.74)) (stroke (width 0) (type default)) (uuid fd4f6aaf-96b9-5e9c-bf0c-5821c7a1520c))
+	(label "OUT2" (at 205.74 78.74 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid 148095e6-4350-5afb-b97e-904e5a56a66e))
+	(wire (pts (xy 210.82 81.28) (xy 205.74 81.28)) (stroke (width 0) (type default)) (uuid 1f6a44f9-4c73-565f-a523-2a25a27c8bd8))
+	(label "OUT3" (at 205.74 81.28 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid aeb008ec-88fc-5a5b-980d-c542e881db7b))
+	(sheet_instances (path "/" (page "1")))
+	(embedded_fonts no)
+)

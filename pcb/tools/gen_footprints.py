@@ -99,7 +99,7 @@ def footprint(name, sy, note):
     # pin 1 is north-east as seen from the top (north-west when you look at the bottom)
     p1x = SOT_ROW_X + SOT_PAD[0] / 2 + 0.15
     out.append(line(name, "B.SilkS", p1x, sy - SOT_PITCH - 0.3, p1x, sy - SOT_PITCH + 0.3, 0.12))
-    out.append(f'\t(fp_text user "HE" (at 0 {f(sy + 2.1)} 0) (layer "B.SilkS") (uuid "{uid(name, "he")}") {text_effects(0.6, 0.1, mirror=True)})')
+    out.append(f'\t(fp_text user "HE" (at 0 {f(sy + 2.1)} 0) (layer "B.SilkS") (uuid "{uid(name, "he")}") {text_effects(0.8, 0.12, mirror=True)})')
 
     # Mechanical holes
     for i, x in enumerate((-PEG_X, PEG_X)):
