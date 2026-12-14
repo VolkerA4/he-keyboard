@@ -129,12 +129,11 @@ for i, (r, c) in enumerate([("R1", "C28"), ("R2", "C30"), ("R3", "C32"), ("R4", 
     place(c, 206.5 + 4.5 * i, 114.0, 90)
 place("R5", 206.5, 119.0, 90)
 place("C35", 211.0, 119.0, 90)
-# USB-C link socket: its mouth is the footprint's +y end, so rotate 90 to face the east edge.
+place("F1", 213.5, 132.0, 90)
+# USB-C link socket J1: placed on the notch diagonal once the outline is known (below).
 # LINK_FRONT is the mouth's distance from the footprint origin (the F.Fab body edge); the board
 # edge goes there, so a plug's overmould clears the PCB.
 LINK_FRONT = 3.65
-place("J1", 223.13, 134.0, 90)
-place("F1", 213.5, 132.0, 90)
 
 # ---- mounting holes (M2, board-only: not in the schematic) --------------------
 # Use brass standoffs and non-magnetic screws: steel near a sensor shifts its readings.
@@ -188,17 +187,12 @@ for (x, y, rot), cap in zip(KEYPOS, CAP_LEN):
 
 l, t, r, b = bbox_mm(fpref["U1"])
 outline.BooleanAdd(rect(l - M, t, r + M, b + M))              # USB-C end flush with the top edge
-# one strip from under the module down past the link socket, holding the filter parts; the
-# socket's mouth sets (and sits flush with) its inner edge
-jl, jt, _, jb = bbox_mm(fpref["J1"])
-jr = pcbnew.ToMM(fpref["J1"].GetPosition().x) + LINK_FRONT
-for g in fpref["J1"].GraphicalItems():   # the stock silk runs to the courtyard, past the mouth: trim it
-    if g.GetLayer() == pcbnew.F_SilkS and g.GetShape() == pcbnew.SHAPE_T_SEGMENT:
-        for get, put in ((g.GetStart, g.SetStart), (g.GetEnd, g.SetEnd)):
-            v = get()
-            put(pcbnew.VECTOR2I(min(v.x, mm(jr - 0.3)), v.y))
-rc =[bbox_mm(fpref[ref]) for ref in ("R1", "R2", "R3", "R4", "R5", "C28", "C30", "C32", "C34", "C35", "F1")]
-outline.BooleanAdd(rect(min([v[0] for v in rc] + [jl]) - M, b, jr, jb + M))
+# one strip from under the module down to where the inner edge turns in, holding the filter parts:
+# the inner edge sits INNER_GAP past the module, and turns in at NOTCH_Y
+INNER_GAP, NOTCH_Y = 2.5, 140.8
+x_inner = r + INNER_GAP
+rc = [bbox_mm(fpref[ref]) for ref in ("R1", "R2", "R3", "R4", "R5", "C28", "C30", "C32", "C34", "C35", "F1")]
+outline.BooleanAdd(rect(min(v[0] for v in rc) - M, b, x_inner, NOTCH_Y))
 
 # ---- edge fills: straighten the outline into a Voyager-like silhouette --------
 def cell_corners(i):
@@ -212,7 +206,6 @@ def cell_corners(i):
 T1c, T2c = cell_corners(24), cell_corners(25)
 h = U / 2
 y_top = bbox_mm(fpref["U1"])[1]          # USB-C end of the module
-x_inner = jr                             # link socket's mouth
 y_low = OY + 3 * U + h                   # bottom of the pinky columns
 # Every diagonal edge uses the thumb arm's angle, so the outline reads as one family of lines
 DIAG_ANGLE = 30.0
@@ -225,13 +218,61 @@ y0 = OY - h
 xd = OX + TOP_DIAG_START * U
 outline.BooleanAdd(poly([(OX - h, y0), (xd, y0), (xd + (y0 - y_top) / tan(DIAG_ANGLE), y_top),
                          (x_inner, y_top), (x_inner, OY + U), (OX - h, OY + U)]))
-# inner side: straight down past the link socket, in at NOTCH_ANGLE to a vertical in line with thumb 2's
+# inner side: straight down to NOTCH_Y, in at NOTCH_ANGLE to a vertical in line with thumb 2's
 # north corner, down to that corner (thumb 2's own upper edge then runs out to its east corner)
-y_j = jb + M
+y_j = NOTCH_Y
 x_v = T2c["N"][0]
 outline.BooleanAdd(poly([(OX + 5 * U, OY), (x_inner, OY), (x_inner, y_j),
                          (x_v, y_j + (x_inner - x_v) * tan(NOTCH_ANGLE)), T2c["N"], T1c["N"],
                          (OX + 5 * U, T1c["N"][1])]))
+
+# link socket: centred on that diagonal, mouth flush with it and square to it, so the cable
+# leaves at NOTCH_ANGLE below horizontal. Rotating by NOTCH_ANGLE turns the mouth (+y) to face out.
+na, nb = (x_inner, y_j), (x_v, y_j + (x_inner - x_v) * tan(NOTCH_ANGLE))
+if math.dist(na, nb) < 15:
+    raise SystemExit(f"notch diagonal only {math.dist(na, nb):.1f} mm - too short for the link socket")
+s_, c_ = math.sin(math.radians(NOTCH_ANGLE)), math.cos(math.radians(NOTCH_ANGLE))
+J1_POS = ((na[0] + nb[0]) / 2 - LINK_FRONT * s_, (na[1] + nb[1]) / 2 - LINK_FRONT * c_)
+j1 = place("J1", *J1_POS, NOTCH_ANGLE)
+j1.Reference().SetPosition(P(*J1_POS))   # onto the body, clear of the LINK label behind it
+
+# The plug works either way up only if A6/B6 (D+) and A7/B7 (D-) are tied, but those pads
+# interleave at 0.5 mm pitch, which Freerouting can't untangle at 30 degrees. So pre-route the
+# ties as locked copper (in socket-local mm, +y towards the mouth): D- loops behind the pads on
+# F.Cu; D+ drops to B.Cu through one via per pad, outside that loop.
+def link_net(pad):
+    return next(p.GetNet() for p in j1.Pads() if p.GetNumber() == pad)
+
+
+def link_track(pts, pad, layer=pcbnew.F_Cu, w=0.15):
+    for a, b_ in zip(pts, pts[1:]):
+        tr = pcbnew.PCB_TRACK(board)
+        tr.SetStart(P(*local(*J1_POS, NOTCH_ANGLE, *a))); tr.SetEnd(P(*local(*J1_POS, NOTCH_ANGLE, *b_)))
+        tr.SetWidth(mm(w)); tr.SetLayer(layer); tr.SetNet(link_net(pad)); tr.SetLocked(True)
+        board.Add(tr)
+
+
+def link_via(pt, pad):
+    v = pcbnew.PCB_VIA(board)
+    v.SetPosition(P(*local(*J1_POS, NOTCH_ANGLE, *pt)))
+    v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3)); v.SetNet(link_net(pad)); v.SetLocked(True)
+    board.Add(v)
+
+
+PY = -4.045   # pad row
+link_track([(-0.75, PY), (-0.75, -5.0), (-1.15, -5.4), (-1.15, -6.6), (0.45, -6.6), (0.45, -5.05),
+            (0.25, -4.85), (0.25, PY)], "A7")                                   # D-: B7 round to A7
+link_track([(-0.25, PY), (-0.25, -5.55)], "A6")                                 # D+: A6 to its via
+link_track([(0.75, PY), (0.75, -4.9), (1.3, -5.45), (1.3, -5.7)], "B6")         # D+: B6 to its via
+link_via((-0.25, -5.55), "A6")
+link_via((1.3, -5.7), "B6")
+link_track([(-0.25, -5.55), (1.3, -5.7)], "A6", layer=pcbnew.B_Cu)              # D+ tie underneath
+for g in j1.GraphicalItems():   # the stock silk runs to the courtyard, past the mouth: trim it
+    if g.GetLayer() == pcbnew.F_SilkS and g.GetShape() == pcbnew.SHAPE_T_SEGMENT:
+        for get, put in ((g.GetStart, g.SetStart), (g.GetEnd, g.SetEnd)):
+            dx, dy = pcbnew.ToMM(get().x) - J1_POS[0], pcbnew.ToMM(get().y) - J1_POS[1]
+            lx, ly = dx * c_ - dy * s_, dx * s_ + dy * c_   # board -> footprint-local
+            put(P(*local(*J1_POS, NOTCH_ANGLE, lx, min(ly, LINK_FRONT - 0.3))))
 # bottom: flat at the pinky-column bottom to column 3's bottom-right corner, then down parallel to
 # the thumb arm (ARM_ANGLE) until directly above thumb 1's west corner, then straight down to it
 x_b = OX + 3 * U + h
@@ -289,8 +330,8 @@ board.Add(t)
 # mark the link socket so it isn't mistaken for the module's USB port
 t = pcbnew.PCB_TEXT(board)
 t.SetText("LINK")
-t.SetPosition(P(216.3, 137.0))
-t.SetTextAngleDegrees(90)
+t.SetPosition(P(*local(*J1_POS, NOTCH_ANGLE, 0, -6.6)))   # just behind the socket, parallel to it
+t.SetTextAngleDegrees(NOTCH_ANGLE)
 t.SetLayer(pcbnew.F_SilkS)
 t.SetTextSize(pcbnew.VECTOR2I(mm(1.2), mm(1.2))); t.SetTextThickness(mm(0.18))
 board.Add(t)

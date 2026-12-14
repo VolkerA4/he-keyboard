@@ -111,13 +111,15 @@ warning: the link socket's trimmed silkscreen differs from the library footprint
 | U2–U5 (74HC4051) | Bottom, in the free band between two rows: under K6, K11, K19, K24 |
 | U1 (RP2040-Zero) | Top, inner top corner, USB-C end on the top edge |
 | R1–R4, C28–C34 (DNP), R5, C35 | Top, below the module |
-| J1 (USB-C link), F1 (polyfuse) | Top, inner edge below the module, socket mouth flush with the edge, marked LINK on the silkscreen |
+| J1 (USB-C link) | Top, centred on the inner notch's 30° diagonal, mouth flush with it, so the cable plugs in at an angle. Marked LINK on the silkscreen |
+| F1 (polyfuse) | Top, below the filter parts |
 | H1–H6 (M2 holes) | Two at the pinky-column junctions, one under the top edge, two near the bottom, one in the inner strip. Board-only (not in the schematic) |
 
 Routing: Freerouting CLI v2.6.0 (`freerouting-cli-2.6.0-windows-x64.zip` from the official GitHub
 release, SHA-256 checked; kept outside the repo). The board is routed without GND pours, so GND
-gets real traces, then the pours are added with solid pad connections. 107 vias, about 3.3 m of
-track. The export step hands Freerouting an outline inset by 0.4 mm, since it otherwise ignores
+gets real traces, then the pours are added with solid pad connections. 91 vias, about 3.4 m of
+track. The link socket's D+/D− ties (its interleaved A6/B6 and A7/B7 pads) are pre-routed and
+locked by the layout script, since Freerouting can't untangle them with the socket at 30°. The export step hands Freerouting an outline inset by 0.4 mm, since it otherwise ignores
 KiCad's 0.5 mm copper-to-edge rule. Rules: 0.2 mm tracks and 0.15 mm clearance, with a 0.15 mm minimum where tracks neck
 into the mux pins (JLCPCB's minimum is 0.127 mm). GND stubs under 0.15 mm are dropped because
 the pour covers them.
@@ -138,11 +140,11 @@ Known gaps in the draft:
 - **Routing is automatic**: complete and DRC-clean, but not hand-tidied. On the top layer, one strip of GND pour enclosed by parallel tracks is dropped as an unconnected island (harmless).
 - The outline is a Voyager-like silhouette: the union of each key's cell (19.05 mm, or 1.5u long for K26), the module, and a strip for the filter parts and link socket, plus straightening fills drawn from the outline sketches:
   - **Top:** flat across the outer pinky column, then a diagonal up from the boundary between columns 1 and 2 (`TOP_DIAG_START`) to USB-C level, then straight across.
-  - **Inner side:** flush with the link socket's mouth, then a diagonal in to a vertical in line with thumb 2's top corner, then along thumb 2's upper edge.
+  - **Inner side:** 2.5 mm past the module (`INNER_GAP`) down to `NOTCH_Y`, then a diagonal in to a vertical in line with thumb 2's top corner, then along thumb 2's upper edge.
   - **Bottom:** flat at the pinky-column bottom to column 3's bottom-right corner, then a diagonal down until directly above thumb 1's outer corner, then straight down to it.
   - **Between the thumbs:** a vertical step.
   Every diagonal runs at the thumb arm's angle (`DIAG_ANGLE` = 30° in the layout script), so all edges are horizontal, vertical, 30° or square to 30°. All corners are rounded. Compare it with the Voyager bottom-plate shape when designing the case.
-- The module's USB-C end and the link socket's mouth both sit on the board edge. The socket is the HRO TYPE-C-31-M-12 (16-pin, hand-soldered on the top side); its mouth is the footprint's +y end, hence the 90° rotation. Its stock silkscreen runs past the mouth, so the layout script trims it, which makes DRC note that the footprint differs from the library copy.
+- The module's USB-C end and the link socket's mouth both sit on the board edge. The socket is the HRO TYPE-C-31-M-12 (16-pin, hand-soldered on the top side), centred on the notch diagonal and rotated by the same 30° so its mouth (the footprint's +y end) faces square out of that edge. Its stock silkscreen runs past the mouth, so the layout script trims it, which makes DRC note that the footprint differs from the library copy.
 - **Link safety:** use only one USB cable, into either half's module. CC is left open, so a PC plugged into a LINK socket by mistake never powers it; but a linked half pushes 5 V onto a PC port if the link cable goes to the PC. The polyfuse limits a short while plugging.
 - **Stagger** uses the template measurements (about ±1 mm). To change it, edit `STAGGER` in `pcb/tools/layout_left_half.py` and regenerate; the thumbs follow the inner column.
 - **Under the module**: the RP2040-Zero has exposed test pads on its underside. Keep the carrier's top layer under it to solder mask only (no exposed copper or vias).
