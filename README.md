@@ -6,6 +6,15 @@ Magnetic Jade switches (KS-33C) and a Voyager-style layout: 26 keys per half (6 
 analog multiplexers by an RP2040-Zero. The firmware will be a port of the Boardloaf-HE /
 TrueStrike42 QMK fork.
 
+## Left-half PCB
+
+| Top (switch side) | Bottom (sensors, muxes) |
+|---|---|
+| ![Left-half PCB, top](docs/images/left-half-top.png) | ![Left-half PCB, bottom](docs/images/left-half-bottom.png) |
+
+KiCad 3D renders of the routed board. The RP2040-Zero and TRRS jack show as bare pads
+(no 3D models). The right half will be a mirrored copy and isn't laid out yet.
+
 ## Status
 
 | Part | State |
